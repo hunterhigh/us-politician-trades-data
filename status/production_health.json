@@ -1,160 +1,5 @@
 {
-  "alerts": [
-    {
-      "condition": [
-        {
-          "baseline_comparable": true,
-          "cohort": "c59674c3e02a872505ef5027aedf5a33b487af8b612dc2337cca5c608520ba2e",
-          "increased_metrics": [],
-          "new_unknown_layout_count": 0,
-          "new_unknown_layouts": [],
-          "report_count": 998,
-          "report_quarantine": {
-            "denominator": 924,
-            "numerator": 60
-          },
-          "row_quarantine": {
-            "denominator": 13141,
-            "numerator": 1435
-          },
-          "scope_id": "house_ptr",
-          "source": "house_clerk",
-          "unknown_layout_count": 0,
-          "unknown_row_report_count": 74,
-          "week": "2026-W48"
-        },
-        {
-          "baseline_comparable": true,
-          "cohort": "57912edca6b718a678134ed523b30e3fa165711a960564fef6250e172e1e74a0",
-          "increased_metrics": [],
-          "new_unknown_layout_count": 0,
-          "new_unknown_layouts": [],
-          "report_count": 425,
-          "report_quarantine": {
-            "denominator": 388,
-            "numerator": 13
-          },
-          "row_quarantine": {
-            "denominator": 0,
-            "numerator": 0
-          },
-          "scope_id": "house_annual",
-          "source": "house_clerk",
-          "unknown_layout_count": 0,
-          "unknown_row_report_count": 425,
-          "week": "2026-W48"
-        },
-        {
-          "baseline_comparable": true,
-          "cohort": "47d70a9bb766ff7e8703654d3836ff5f7b37ae9cb7719c68ec57518130881009",
-          "increased_metrics": [],
-          "new_unknown_layout_count": 0,
-          "new_unknown_layouts": [],
-          "report_count": 347,
-          "report_quarantine": {
-            "denominator": 347,
-            "numerator": 26
-          },
-          "row_quarantine": {
-            "denominator": 6123,
-            "numerator": 854
-          },
-          "scope_id": "oge_direct_278t",
-          "source": "oge",
-          "unknown_layout_count": 0,
-          "unknown_row_report_count": 0,
-          "week": "2026-W48"
-        },
-        {
-          "baseline_comparable": true,
-          "cohort": "47d70a9bb766ff7e8703654d3836ff5f7b37ae9cb7719c68ec57518130881009",
-          "increased_metrics": [],
-          "new_unknown_layout_count": 0,
-          "new_unknown_layouts": [],
-          "report_count": 4735,
-          "report_quarantine": {
-            "denominator": 0,
-            "numerator": 0
-          },
-          "row_quarantine": {
-            "denominator": 0,
-            "numerator": 0
-          },
-          "scope_id": "oge_request_278t",
-          "source": "oge",
-          "unknown_layout_count": 0,
-          "unknown_row_report_count": 4735,
-          "week": "2026-W48"
-        },
-        {
-          "baseline_comparable": true,
-          "cohort": "be189b2b0b9c7f9412f0e7da6018833691b5095bbbd0daf0a7b243c4df51d021",
-          "increased_metrics": [],
-          "new_unknown_layout_count": 0,
-          "new_unknown_layouts": [],
-          "report_count": 374,
-          "report_quarantine": {
-            "denominator": 184,
-            "numerator": 117
-          },
-          "row_quarantine": {
-            "denominator": 9925,
-            "numerator": 8222
-          },
-          "scope_id": "whitehouse_public",
-          "source": "oge",
-          "unknown_layout_count": 0,
-          "unknown_row_report_count": 292,
-          "week": "2026-W48"
-        },
-        {
-          "baseline_comparable": true,
-          "cohort": "063f84635fd11f919ade850e8dc0c1c44e7aa37ddff3de2e61e4dc03d56809a2",
-          "increased_metrics": [],
-          "new_unknown_layout_count": 0,
-          "new_unknown_layouts": [],
-          "report_count": 12,
-          "report_quarantine": {
-            "denominator": 0,
-            "numerator": 0
-          },
-          "row_quarantine": {
-            "denominator": 0,
-            "numerator": 0
-          },
-          "scope_id": "oge_direct_278e",
-          "source": "oge",
-          "unknown_layout_count": 0,
-          "unknown_row_report_count": 12,
-          "week": "2026-W48"
-        },
-        {
-          "baseline_comparable": true,
-          "cohort": "027035f40fe6c83014be7ef78376b88a726e5f4984db6b5f7b98d419aac3b9e3",
-          "increased_metrics": [],
-          "new_unknown_layout_count": 0,
-          "new_unknown_layouts": [],
-          "report_count": 164,
-          "report_quarantine": {
-            "denominator": 141,
-            "numerator": 19
-          },
-          "row_quarantine": {
-            "denominator": 1877,
-            "numerator": 259
-          },
-          "scope_id": "senate_ptr",
-          "source": "senate_efd",
-          "unknown_layout_count": 0,
-          "unknown_row_report_count": 7,
-          "week": "2026-W48"
-        }
-      ],
-      "detail": "[{\"baseline_comparable\": true, \"cohort\": \"c59674c3e02a872505ef5027aedf5a33b487af8b612dc2337cca5c608520ba2e\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 998, \"report_quarantine\": {\"denominator\": 924, \"numerator\": 60}, \"row_quarantine\": {\"denominator\": 13141, \"numerator\": 1435}, \"scope_id\": \"house_ptr\", \"source\": \"house_clerk\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 74, \"week\": \"2026-W48\"}, {\"baseline_comparable\": true, \"cohort\": \"57912edca6b718a678134ed523b30e3fa165711a960564fef6250e172e1e74a0\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 425, \"report_quarantine\": {\"denominator\": 388, \"numerator\": 13}, \"row_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"scope_id\": \"house_annual\", \"source\": \"house_clerk\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 425, \"week\": \"2026-W48\"}, {\"baseline_comparable\": true, \"cohort\": \"47d70a9bb766ff7e8703654d3836ff5f7b37ae9cb7719c68ec57518130881009\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 347, \"report_quarantine\": {\"denominator\": 347, \"numerator\": 26}, \"row_quarantine\": {\"denominator\": 6123, \"numerator\": 854}, \"scope_id\": \"oge_direct_278t\", \"source\": \"oge\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 0, \"week\": \"2026-W48\"}, {\"baseline_comparable\": true, \"cohort\": \"47d70a9bb766ff7e8703654d3836ff5f7b37ae9cb7719c68ec57518130881009\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 4735, \"report_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"row_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"scope_id\": \"oge_request_278t\", \"source\": \"oge\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 4735, \"week\": \"2026-W48\"}, {\"baseline_comparable\": true, \"cohort\": \"be189b2b0b9c7f9412f0e7da6018833691b5095bbbd0daf0a7b243c4df51d021\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 374, \"report_quarantine\": {\"denominator\": 184, \"numerator\": 117}, \"row_quarantine\": {\"denominator\": 9925, \"numerator\": 8222}, \"scope_id\": \"whitehouse_public\", \"source\": \"oge\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 292, \"week\": \"2026-W48\"}, {\"baseline_comparable\": true, \"cohort\": \"063f84635fd11f919ade850e8dc0c1c44e7aa37ddff3de2e61e4dc03d56809a2\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 12, \"report_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"row_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"scope_id\": \"oge_direct_278e\", \"source\": \"oge\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 12, \"week\": \"2026-W48\"}, {\"baseline_comparable\": true, \"cohort\": \"027035f40fe6c83014be7ef78376b88a726e5f4984db6b5f7b98d419aac3b9e3\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 164, \"report_quarantine\": {\"denominator\": 141, \"numerator\": 19}, \"row_quarantine\": {\"denominator\": 1877, \"numerator\": 259}, \"scope_id\": \"senate_ptr\", \"source\": \"senate_efd\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 7, \"week\": \"2026-W48\"}]",
-      "key": "quality-summary:2026-W48",
-      "title": "[Quality] Weekly isolation summary 2026-W48"
-    }
-  ],
+  "alerts": [],
   "assembly": {
     "attempted_at": "2026-11-29T12:21:57.432968+00:00",
     "candidate_sha256": "5f5be3514ccc29dbfd185ea65457f3d1bc3cf31c64451f71ea2747a7787bd196",
@@ -168,59 +13,45 @@
     "status": "ready"
   },
   "blocking_sources": [],
-  "checked_at": "2026-11-29T12:34:08.132479+00:00",
+  "checked_at": "2026-11-30T10:08:56.837579+00:00",
   "integrity_failures": [],
-  "issue_actions": [
-    {
-      "action": "already_open",
-      "key": "quality-summary:2026-W48",
-      "number": 374
-    }
-  ],
-  "last_successful_publication_check_at": "2026-11-29T12:31:29Z",
+  "issue_actions": [],
+  "last_successful_publication_check_at": "2026-11-30T10:06:08Z",
   "publication": "sources_recovered",
-  "published_at": "2026-11-29T12:26:37Z",
-  "quality_complete": true,
-  "quality_observed_scopes": [
-    "quality:house_clerk:house_ptr",
-    "quality:house_clerk:house_annual",
-    "quality:senate_efd:senate_ptr",
-    "quality:oge:oge_direct_278t",
-    "quality:oge:oge_request_278t",
-    "quality:oge:whitehouse_public",
-    "quality:oge:oge_direct_278e"
-  ],
+  "published_at": "2026-11-30T09:59:50Z",
+  "quality_complete": false,
+  "quality_observed_scopes": [],
   "quality_review_commit": "3f226a84049db43726d66b6a7357bbc21bf62a7d",
   "schema_version": "production-health/v1",
   "smoke": {
-    "checked_at": "2026-11-29T12:34:07.737004+00:00",
+    "checked_at": "2026-11-30T10:08:56.420367+00:00",
     "checks": [
       {
-        "commit": "53fa6d65e996ff7f21ed40b8da844ea734124b1c",
+        "commit": "56fc3d3d60e3d89d089d77c632fa3eb50f529376",
         "mode": "dashboard",
         "person_id": null,
-        "snapshot_id": "d58b2bb384b110439852ca3f138de05244ba134c054f73e4e162954ebef750ac",
+        "snapshot_id": "c18daf0376667fa7c8263665fda732ccb400d9da24c59e092a7c1986c9924696",
         "status": "passed"
       },
       {
-        "commit": "53fa6d65e996ff7f21ed40b8da844ea734124b1c",
+        "commit": "56fc3d3d60e3d89d089d77c632fa3eb50f529376",
         "mode": "person",
         "person_id": "house:M001157",
-        "snapshot_id": "d58b2bb384b110439852ca3f138de05244ba134c054f73e4e162954ebef750ac",
+        "snapshot_id": "c18daf0376667fa7c8263665fda732ccb400d9da24c59e092a7c1986c9924696",
         "status": "passed"
       },
       {
-        "commit": "53fa6d65e996ff7f21ed40b8da844ea734124b1c",
+        "commit": "56fc3d3d60e3d89d089d77c632fa3eb50f529376",
         "mode": "person",
         "person_id": "senate:W000805",
-        "snapshot_id": "d58b2bb384b110439852ca3f138de05244ba134c054f73e4e162954ebef750ac",
+        "snapshot_id": "c18daf0376667fa7c8263665fda732ccb400d9da24c59e092a7c1986c9924696",
         "status": "passed"
       },
       {
-        "commit": "53fa6d65e996ff7f21ed40b8da844ea734124b1c",
+        "commit": "56fc3d3d60e3d89d089d77c632fa3eb50f529376",
         "mode": "person",
         "person_id": "oge:076544f8ba0638cf",
-        "snapshot_id": "d58b2bb384b110439852ca3f138de05244ba134c054f73e4e162954ebef750ac",
+        "snapshot_id": "c18daf0376667fa7c8263665fda732ccb400d9da24c59e092a7c1986c9924696",
         "status": "passed"
       },
       {
@@ -228,26 +59,26 @@
         "status": "passed"
       }
     ],
-    "client_sha256": "2fbcc68c9145c8424be979b1b84871ac34ae04f86dd600451fa0c76fdb529ec4",
-    "commit": "53fa6d65e996ff7f21ed40b8da844ea734124b1c",
+    "client_sha256": "51bfb693d290ae5067564be121f4f09483ba52a62f8406bae331130f604943e6",
+    "commit": "56fc3d3d60e3d89d089d77c632fa3eb50f529376",
     "failed_snapshots": {
       "1601bd05832883478d669e7259c7ec74a7a72b95eb40d9f5f1fdc7834c3e594c": {
         "checked_at": "2026-11-14T11:59:14.314920+00:00",
         "commit": "4abab3de72ba1c74c24829b94bf1447961c0ec25"
       }
     },
-    "last_good_commit": "53fa6d65e996ff7f21ed40b8da844ea734124b1c",
+    "last_good_commit": "56fc3d3d60e3d89d089d77c632fa3eb50f529376",
     "recovery": {
       "action": "none",
       "reason": "passed"
     },
     "rollback_requested_for": "4abab3de72ba1c74c24829b94bf1447961c0ec25",
     "schema_version": "publication-smoke/v1",
-    "snapshot_id": "d58b2bb384b110439852ca3f138de05244ba134c054f73e4e162954ebef750ac",
+    "snapshot_id": "c18daf0376667fa7c8263665fda732ccb400d9da24c59e092a7c1986c9924696",
     "status": "passed"
   },
   "snapshot_changed": true,
-  "snapshot_id": "d58b2bb384b110439852ca3f138de05244ba134c054f73e4e162954ebef750ac",
+  "snapshot_id": "c18daf0376667fa7c8263665fda732ccb400d9da24c59e092a7c1986c9924696",
   "sources": {
     "house_clerk": {
       "detail": null,
