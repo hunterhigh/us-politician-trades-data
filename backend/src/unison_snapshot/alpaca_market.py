@@ -810,7 +810,8 @@ def build_market_validation(snapshot: dict, *, client: AlpacaMarketClient,
     remaining = []
     for entry in unsupported:
         retained = None
-        if previous_market is not None and entry['reason'] == 'outside_sip_otc':
+        if (previous_market is not None and entry['reason'] == 'outside_sip_otc'
+                and 'provider_symbol' in entry):
             retained = _retained_historical_row(previous_market, entry, contexts,
                 min(start_day, previous_market.requested_start_date), requested_as_of)
         if retained is None:
