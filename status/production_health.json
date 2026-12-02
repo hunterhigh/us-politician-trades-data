@@ -168,11 +168,11 @@
     "status": "ready"
   },
   "blocking_sources": [],
-  "checked_at": "2026-12-01T21:55:10.479421+00:00",
+  "checked_at": "2026-12-02T06:10:49.423571+00:00",
   "integrity_failures": [],
   "issue_actions": [
     {
-      "action": "updated_condition",
+      "action": "already_open",
       "key": "quality-summary:2026-W49",
       "number": 381
     }
@@ -190,7 +190,7 @@
     "quality:oge:whitehouse_public",
     "quality:oge:oge_direct_278e"
   ],
-  "quality_review_commit": "dd7b46ddf7ab28877e04d24658877c82ebb4e6e4",
+  "quality_review_commit": "364f5169ec02f6f38b34526ffab59f212211c7f0",
   "schema_version": "production-health/v1",
   "smoke": {
     "checked_at": "2026-12-01T21:55:10.042934+00:00",
@@ -246,7 +246,7 @@
     "snapshot_id": "cc1ca665cb547d4d133d6b76ce7b95f0005162dba2c66a0faf9abd047b36876f",
     "status": "passed"
   },
-  "snapshot_changed": true,
+  "snapshot_changed": false,
   "snapshot_id": "cc1ca665cb547d4d133d6b76ce7b95f0005162dba2c66a0faf9abd047b36876f",
   "sources": {
     "house_clerk": {
