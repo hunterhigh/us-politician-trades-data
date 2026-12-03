@@ -4,11 +4,11 @@
   "annual_part7_overlap_count": 25,
   "base_transaction_count": 5269,
   "candidate_is_append_only": true,
-  "candidate_sha256": "dc75bdd2e110a05a27f2917454f50575c7f6c96de6317fadc6acdab0bfe4980e",
+  "candidate_sha256": "375a9f52c237dbd9f0314e659ab15fbc7e16c4ca7ccf3b5632457b6a0c235f74",
   "candidate_transaction_count": 6972,
-  "catalog_report_count": 82,
-  "catalog_sha256": "23a682c1a88d4a84d59de4ad858d1e00a0929bbd0b9c4af37910c68cd9332616",
-  "data_cutoff_at": "2026-12-01T21:38:05.725630+00:00",
+  "catalog_report_count": 83,
+  "catalog_sha256": "bb148883bc34f2b931a06cdb68ed7287c98280de85bfdabab6790cd487bde05b",
+  "data_cutoff_at": "2026-12-03T02:45:54.116041+00:00",
   "existing_transaction_mutation_count": 0,
   "extraction_failure_count": 0,
   "promoted_report_count": 38,
@@ -1718,9 +1718,9 @@
     "oge-278t:ff92b09ef985b0f6804ce92f",
     "oge-278t:ffa9df785a2abdbaf7e4566b"
   ],
-  "pure_oge_candidate_sha256": "9bef02374a10aa4b23df6f1a4bee4ab32f9b3aa5767827801afe0db3539122c9",
+  "pure_oge_candidate_sha256": "43fcd131172f9847a8a1d481686232ee547be8472842d81f2712a7ac31da6bfc",
   "quarantined_row_count": 8222,
-  "report_count": 82,
+  "report_count": 83,
   "reports": [
     {
       "document_id": "wh-url:01475dee0bcffa4e79f7f58c",
@@ -87391,6 +87391,138 @@
       "source_url": "https://www.whitehouse.gov/wp-content/uploads/2025/11/Lyon-Andrew-Periodic-Transaction-Report-%E2%80%93-03.28.25.pdf"
     },
     {
+      "document_id": "wh-url:be61d4fd25919cd38b13b549",
+      "document_reasons": [
+        "278t_form_title_not_verified",
+        "filed_at_invalid",
+        "filed_at_missing_or_invalid",
+        "filer_signature_unreadable_pdf_text",
+        "no_transaction_rows_found",
+        "pdf_filer_information_not_verified",
+        "pdf_identity_fields_missing",
+        "source_extraction_incomplete",
+        "transaction_table_not_found"
+      ],
+      "filed_at": null,
+      "identity_basis": null,
+      "matched_person_id": null,
+      "native_source_partition_binding": {
+        "coverage_complete": false,
+        "parser_version": "whitehouse-278t-native-bichrome-default/v1",
+        "policy_version": "source-native-bichrome-opaque-white/v1",
+        "projection_sha256": "033eb98bbb8ca24d69bbc0852f950d4939b0adafe43eb19760f079224567f6d3",
+        "schema_version": "native-source-partition-binding/v1",
+        "source_sha256": "ef1481eafd786f1b4fb4c01bf8ba7989c24d292a2e60260779f3825a5e7a565d",
+        "unknown_regions": [
+          {
+            "page_number": 2,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 3,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 4,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 6,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 8,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 12,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 13,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 14,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 15,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 16,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 17,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 18,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 20,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 21,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 23,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          },
+          {
+            "page_number": 25,
+            "reasons": [
+              "native_document_paint_state_unsupported"
+            ]
+          }
+        ]
+      },
+      "parser_version": "whitehouse-278t-native-bichrome-default/v1",
+      "promoted_count": 0,
+      "quarantined_count": 0,
+      "retained_count": 0,
+      "retained_ids": [],
+      "rows": [],
+      "source_row_count": 0,
+      "source_sha256": "ef1481eafd786f1b4fb4c01bf8ba7989c24d292a2e60260779f3825a5e7a565d",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/11/President-Donald-J.-Trump-Periodic-Transaction-Report-11.01.26.pdf"
+    },
+    {
       "document_id": "wh-url:c0d7fea6987acef426046fcb",
       "document_reasons": [],
       "filed_at": "2025-09-03",
@@ -110672,21 +110804,21 @@
     "fixed_option_rules_version": "oge-278t-fixed-options/v1",
     "native_endnote_classification_dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "native_endnote_classification_policy_version": "whitehouse-native-endnote-classification/v1",
-    "native_source_partition_dependencies_sha256": "18d26cc9a6d4481bb30ba02f1daf88d687ec3948a50d8c9be0cb20036a3c2016",
+    "native_source_partition_dependencies_sha256": "e13da4f38cd7b296da8ff397a771015fa5550424c0e65bcb6095b6d4d40b902d",
     "native_source_partition_policy_version": [
       "source-native-bichrome-opaque-white/v1",
       "source-native-opacity-opaque-white/v1"
     ],
-    "oge_whitehouse_coverage_sha256": "e9f044ccc9be70b7c31492082b134569f2473035c728a038b291d958202fb809",
+    "oge_whitehouse_coverage_sha256": "964863a681d3497c7ca3cb206fa2141b57599a270c689ab89292be748c33fd9e",
     "reviewed_fact_corrections_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "whitehouse_annual_dedup_set_sha256": "86999a1ad0c36b50fa2ad6b4e5409fc50a81b339d03989cdb9a40aa50330feb3",
-    "whitehouse_annual_identity_sha256": "943d3b99d7b9e25556cbe4a725aeef0156be82d11716331a092a11cf0500de9e",
-    "whitehouse_coverage_sha256": "b64494256febcf5db1ff76352d6f905ca675058de6556d42fcc00e247662853c",
-    "whitehouse_directory_sha256": "56eba20b2790b88a4f2e05a5f8b0a904f61c0855846d54ab3192655c0d97b69e",
+    "whitehouse_annual_identity_sha256": "409587bffe8884a948d123538cc153e1b7eac60d303963fc8acecc9c9963ecc6",
+    "whitehouse_coverage_sha256": "a1b343ea41e6b0663960d3a51fbcf3c1a8ff35ac79eed8e6cfaeab68f7c098ce",
+    "whitehouse_directory_sha256": "5782b17d0f1dadd85be6e4fe09b6161be80c0e5d35d2261e6ea2bbd6eea61497",
     "whitehouse_extraction_failure_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "whitehouse_extraction_set_sha256": "02b28009e8a2d54320e553063781083fa476eb422af0c76b2cc444a1df3ea84a",
-    "whitehouse_extraction_status_sha256": "9d977b90be395edfaf26e196b99ae9276e94017bff9ddc5d4c8d7cbf22ee5ceb",
-    "whitehouse_fixed_option_projection_sha256": "18609cee2632b0454b0ee0ef9e865b76238df8d0d77d8c2daff1cc2920680c3d"
+    "whitehouse_extraction_set_sha256": "7f12215620c2abbcc9ec552373394a8583a8c6cb4687a7ab2ab301978b9ef6f2",
+    "whitehouse_extraction_status_sha256": "ba37893662f435ae225a811a386e11ac55c8659e19155c4cbe3051c02f241d4b",
+    "whitehouse_fixed_option_projection_sha256": "312ec78adaae7ed7b63868064bbbe58858c1dea92c7f78863fb53d481ec95122"
   },
   "schema_version": "whitehouse-278t-candidate-conservation/v1",
   "source_id": "oge",
