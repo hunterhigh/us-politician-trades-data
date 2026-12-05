@@ -173,7 +173,7 @@
     "status": "ready"
   },
   "blocking_sources": [],
-  "checked_at": "2026-12-04T04:58:56.589266+00:00",
+  "checked_at": "2026-12-05T04:27:20.310272+00:00",
   "integrity_failures": [],
   "issue_actions": [
     {
@@ -182,7 +182,7 @@
       "number": 290
     },
     {
-      "action": "updated_condition",
+      "action": "already_open",
       "key": "quality-summary:2026-W49",
       "number": 381
     }
@@ -255,7 +255,7 @@
     "snapshot_id": "c07771ddb154d0a627051676fc9f1c1c25afad01e2df188f8e77f6e95d4f19ef",
     "status": "passed"
   },
-  "snapshot_changed": true,
+  "snapshot_changed": false,
   "snapshot_id": "c07771ddb154d0a627051676fc9f1c1c25afad01e2df188f8e77f6e95d4f19ef",
   "sources": {
     "house_clerk": {
