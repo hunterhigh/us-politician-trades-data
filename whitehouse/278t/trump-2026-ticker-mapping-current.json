@@ -51,8 +51,8 @@
     }
   ],
   "asset_master_sha256": "748553226726769a7d918e6585ab42da02a4cdb31a40c232b266c70b18304d5d",
-  "candidate_before_sha256": "5d95fe2180ef73a46eac587a100817d7a73082a39c3bd4f9cbd212cf7b437f28",
-  "checked_at": "2026-12-05T12:48:58Z",
+  "candidate_before_sha256": "09063de322e598d705a9c2f8c6f6014c5bba30cc5a4dbbc1575722cb9bb2b4c3",
+  "checked_at": "2026-12-06T12:22:05Z",
   "correction_count": 3,
   "correction_ids": [
     "oge-278t:6edb6800bfd420ed027f7f1c",
