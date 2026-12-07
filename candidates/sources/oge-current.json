@@ -1,10 +1,10 @@
 {
   "meta": {
-    "data_cutoff_at": "2026-12-06T12:19:28.241515+00:00",
+    "data_cutoff_at": "2026-12-07T13:58:00.205770+00:00",
     "default_window_days": 30,
-    "generated_at": "2026-12-06T12:19:28.241515+00:00",
+    "generated_at": "2026-12-07T13:58:00.205770+00:00",
     "is_demo": false,
-    "snapshot_id": "3a426395c47a548df210ad357eea2ec5a4422e03064dd04cca20629531f486bf",
+    "snapshot_id": "39b16b526ed599a425f66d6b57ebcf719690949cf2070c88eefab41b41a0ec47",
     "subtitle": "OGE 真实 278-T 候选数据；申请型文件和异常记录保持隔离",
     "timezone": "America/New_York",
     "title": "美国政客交易披露"
@@ -17300,10 +17300,10 @@
       "status": "pending_review"
     },
     {
-      "data_cutoff_at": "2026-12-06T12:19:28.241515+00:00",
-      "detail": "Prior direct OGE status: 352 direct 278-T documents; 352 PDFs extracted; 5396 transactions currently qualified; 4738 request-required catalog entries were not automated; 17 direct documents were retained from archived catalog history.; White House public 278-T: 83 PDFs audited, 1703 transactions qualified, 8222 rows quarantined; 7099 total OGE candidate transactions.; White House annual: 27 complete and 29 partial filer-reported reports, 818 holdings and 6759 transactions",
-      "last_checked_at": "2026-12-06T12:19:28.241515+00:00",
-      "last_successful_sync_at": "2026-12-06T12:19:28.241515+00:00",
+      "data_cutoff_at": "2026-12-07T13:58:00.205770+00:00",
+      "detail": "Prior direct OGE status: 352 direct 278-T documents; 352 PDFs extracted; 5396 transactions currently qualified; 4737 request-required catalog entries were not automated; 17 direct documents were retained from archived catalog history.; White House public 278-T: 83 PDFs audited, 1703 transactions qualified, 8222 rows quarantined; 7099 total OGE candidate transactions.; White House annual: 27 complete and 29 partial filer-reported reports, 818 holdings and 6759 transactions",
+      "last_checked_at": "2026-12-07T13:58:00.205770+00:00",
+      "last_successful_sync_at": "2026-12-07T13:58:00.205770+00:00",
       "source": "U.S. Office of Government Ethics",
       "source_id": "oge",
       "source_type": "official_disclosure",
