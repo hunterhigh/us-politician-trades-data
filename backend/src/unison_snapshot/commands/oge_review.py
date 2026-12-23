@@ -97,7 +97,12 @@ def reconcile(args):
     if len(candidate['transactions']) != (direct_published +
                                            audit['promoted_transaction_count'] +
                                            annual_transaction_count):
-        raise SystemExit('OGE and White House transaction counts do not reconcile')
+        raise SystemExit(
+            'OGE and White House transaction counts do not reconcile '
+            f"(candidate={len(candidate['transactions'])}, direct={direct_published}, "
+            f"whitehouse={audit['promoted_transaction_count']}, annual={annual_transaction_count}, "
+            f"whitehouse_base={audit.get('base_transaction_count')}, "
+            f"whitehouse_candidate={audit.get('candidate_transaction_count')})")
     status['oge_direct_qualified_transaction_count'] = direct_count
     status['oge_direct_quarantined_row_count'] = direct_quarantined
     status['whitehouse_public_qualified_transaction_count'] = audit['promoted_transaction_count']

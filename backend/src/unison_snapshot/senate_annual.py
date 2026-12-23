@@ -786,8 +786,17 @@ def overlay_annual_candidate(candidate: dict, review_root: Path, *,
             raise SenateEfdError("Senate annual roster evidence is required for compatibility")
         annual_members = _archived_roster_members(evidence_root, annual_roster_sha)
         ptr_members = _archived_roster_members(evidence_root, expected_roster_sha256)
-        if annual_members != ptr_members:
-            raise SenateEfdError("Senate annual roster members differ from PTR roster")
+        annual_by_id = {member["person_id"]: member for member in annual_members}
+        ptr_by_id = {member["person_id"]: member for member in ptr_members}
+        if (len(annual_by_id) != len(annual_members) or len(ptr_by_id) != len(ptr_members) or
+                any(annual_by_id[key] != ptr_by_id[key]
+                    for key in annual_by_id.keys() & ptr_by_id.keys())):
+            raise SenateEfdError("Senate annual and PTR roster identities conflict")
+        if any(person.get("id") not in annual_by_id or
+               any(person.get(field) != annual_by_id[person["id"]].get(field)
+                   for field in ("state", "party"))
+               for person in annual["people"]):
+            raise SenateEfdError("Senate annual people do not match their archived roster")
     exact_source_copies = _verify_annual_source_copies(annual, evidence_root)
     _verify_structured_holdings(annual, review_root, evidence_root)
     # Rebuild the annual projection from its current review artifact. A later
@@ -824,7 +833,7 @@ def overlay_annual_candidate(candidate: dict, review_root: Path, *,
             row["detail"] += (f"; annual eFD: {annual['qualified_report_count']} latest reports, "
                               f"{annual['holding_count']} holdings qualified")
     compatibility = ("same_raw_source" if annual_roster_sha == expected_roster_sha256
-                     else "same_members")
+                     else "compatible_archived_rosters")
     transaction_relations = []
     before_transaction_bytes=_json(candidate['transactions'])
     independent=annual.get('transaction_mode')==INDEPENDENT_MODE

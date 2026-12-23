@@ -8,6 +8,7 @@ from __future__ import annotations
 from .content_integrity import content_boundary
 
 from dataclasses import asdict, dataclass
+from collections import Counter
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 import hashlib
@@ -541,19 +542,33 @@ def discover_catalog(root: Path, config: OgeSourceConfig, *, page_size: int = MA
             raise OgeCatalogError("OGE catalog pagination made no progress")
         draw += 1
     catalog = build_catalog(pages)
-    # A catalog row has no unique key and the source orders by date only. A
-    # changing source could shift rows across offsets without changing total.
-    # Verify every page again before archiving any accepted catalog.
+    # Date ties can move across page boundaries. Compare the complete raw
+    # inventories, preserving duplicate occurrences, before archiving.
+    def inventory(payload):
+        return Counter(json.dumps(row, sort_keys=True, ensure_ascii=False,
+                                  separators=(",", ":")) for row in payload["data"])
+    original_rows = Counter()
+    for _start, _length, original, _headers in raw_pages:
+        original_rows.update(inventory(json.loads(original)))
+    verified_rows = Counter()
+    verified_pages = []
     for start, length, original, _headers in raw_pages:
         draw += 1
         content, _ = selected.download_page(start=start, length=length, draw=draw)
         try:
             current = json.loads(content)
-            previous = json.loads(original)
         except (UnicodeDecodeError, json.JSONDecodeError):
             raise OgeCatalogError("OGE catalog response is invalid JSON") from None
         verification = parse_catalog_page(current, start=start, length=length)
-        if verification.records_total != catalog["records_total"] or current["data"] != previous["data"]:
+        if verification.records_total != catalog["records_total"]:
             raise OgeCatalogError("OGE catalog changed between pagination passes")
+        verified_pages.append(verification)
+        verified_rows.update(inventory(current))
+    build_catalog(verified_pages)
+    if verified_rows != original_rows:
+        raise OgeCatalogError(
+            "OGE catalog changed between pagination passes "
+            f"(removed={sum((original_rows - verified_rows).values())}, "
+            f"added={sum((verified_rows - original_rows).values())})")
     metadata = archive_catalog(root, raw_pages, catalog)
     return {"metadata": metadata, **catalog, "observed_at": datetime.now(timezone.utc).isoformat()}
