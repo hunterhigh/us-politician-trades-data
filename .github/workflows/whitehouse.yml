@@ -392,6 +392,7 @@ jobs:
           test "$GITHUB_REPOSITORY" = hunterhigh/us-politician-trades-data
           test "$OGE_COLLECTION_ENABLED" = true
           test "$OGE_TERMS_ACKNOWLEDGED" = true
+          git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
       - name: Prepare controlled candidate sources
         id: trees
         uses: ./.github/actions/data-trees
