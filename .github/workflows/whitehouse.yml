@@ -413,6 +413,19 @@ jobs:
             "$RUNNER_TEMP/oge-candidate-before.json"
           cp "$REVIEW_ROOT/candidates/disclosure-current.json" \
             "$RUNNER_TEMP/disclosure-candidate-before.json"
+          # Rebuild the direct source first. The persisted candidate already
+          # includes White House and annual overlays and is not a direct base.
+          catalog_sha="$(python -c 'import json,os; print(json.load(open(os.environ["REVIEW_ROOT"]+"/status/oge.json"))["catalog_sha256"])')"
+          cutoff="$(python -c 'import json,os; print(json.load(open(os.environ["REVIEW_ROOT"]+"/candidates/sources/oge-current.json"))["meta"]["data_cutoff_at"])')"
+          python -m unison_snapshot build-oge-candidate --prior-publication \
+            --catalog "$REVIEW_ROOT/oge/discoveries/$catalog_sha.json" \
+            --catalog-history-dir "$REVIEW_ROOT/oge/discoveries" \
+            --extractions-dir "$REVIEW_ROOT/oge/extractions" \
+            --evidence-root "$EVIDENCE_ROOT" \
+            --manual-cover-dates-dir "$REVIEW_ROOT/oge/manual_cover_dates" \
+            --base backend/data/empty-disclosure.json --data-cutoff-at "$cutoff" \
+            --output "$REVIEW_ROOT/candidates/sources/oge-current.json" \
+            --audit-output "$REVIEW_ROOT/oge/qualifications/current.json"
           python -m unison_snapshot build-whitehouse-278t-candidate \
             --oge-candidate "$REVIEW_ROOT/candidates/sources/oge-current.json" \
             --review-root "$REVIEW_ROOT" \
