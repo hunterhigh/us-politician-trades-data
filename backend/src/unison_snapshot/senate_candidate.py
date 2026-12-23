@@ -1309,7 +1309,7 @@ def build_senate_candidate(
         "retained_unbound_legacy_formal_count": len(retained_unbound),
         "retained_unbound_legacy_formals": [{"transaction_id": row["transaction"]["id"],
             "document_id": row["transaction"]["filing_id"],
-            "source_sha256": primary_by_document[row["transaction"]["filing_id"]]["source_sha256"],
+            "source_sha256": (primary_by_document.get(row["transaction"]["filing_id"]) or {}).get("source_sha256"),
             "page_number": row["page_number"], "reason": row["reason"]} for row in retained_unbound],
         **annual_audit,
         "qualified_rows": qualified_rows,
