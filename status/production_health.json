@@ -99,11 +99,11 @@
       "source": "oge"
     }
   ],
-  "checked_at": "2026-12-23T03:42:25.086104+00:00",
+  "checked_at": "2026-12-23T03:55:59.462140+00:00",
   "integrity_failures": [],
   "issue_actions": [
     {
-      "action": "reopened",
+      "action": "already_open",
       "key": "source:oge",
       "number": 373
     },
@@ -113,24 +113,19 @@
       "number": 290
     },
     {
-      "action": "created",
+      "action": "already_notified",
       "key": "senate-stale-20d",
       "number": 382
     },
     {
-      "action": "reopened",
+      "action": "already_open",
       "key": "publication",
       "number": 291
     },
     {
-      "action": "created",
+      "action": "already_open",
       "key": "quality-summary:2026-W52",
       "number": 383
-    },
-    {
-      "action": "closed",
-      "key": "quality-summary:2026-W49",
-      "number": 381
     }
   ],
   "last_successful_publication_check_at": "2026-12-06T12:35:29Z",
@@ -141,7 +136,7 @@
     "quality:house_clerk:house_ptr",
     "quality:house_clerk:house_annual"
   ],
-  "quality_review_commit": "639041d2c3666ca6a1b63ed9b31fad3d10ae3806",
+  "quality_review_commit": "9b29739f922ee3a6dbd2a461a7079940b6741602",
   "schema_version": "production-health/v1",
   "smoke": {
     "checked_at": "2026-12-23T03:42:24.629438+00:00",
@@ -197,7 +192,7 @@
     "snapshot_id": "dc115d4207c802a0545aedb0f45431d058bfbf514b84bba8fee6d102cd93d85a",
     "status": "passed"
   },
-  "snapshot_changed": true,
+  "snapshot_changed": false,
   "snapshot_id": "dc115d4207c802a0545aedb0f45431d058bfbf514b84bba8fee6d102cd93d85a",
   "sources": {
     "house_clerk": {
