@@ -1,19 +1,19 @@
 {
   "page_archive": {
-    "archive_path": "whitehouse/disclosures/pages/fc939d3460873ce146987bdfb1fdfb96f0e7e39ec6789457c185b73f26b1fb3f.html",
-    "byte_length": 335835,
+    "archive_path": "whitehouse/disclosures/pages/8411241932535ca07ed899c9851d1eb6f068894edc31a0a3eef892cdf9a7da81.html",
+    "byte_length": 337511,
     "headers": {
       "content-type": "text/html; charset=UTF-8"
     },
     "page_url": "https://www.whitehouse.gov/disclosures/",
     "quarantine_count": 11,
     "report_link_count": 356,
-    "retrieved_at": "2026-12-02T06:01:08.946247+00:00",
+    "retrieved_at": "2026-12-23T03:46:59.665245+00:00",
     "schema_version": "whitehouse-public-disclosures-page/v1",
-    "sha256": "fc939d3460873ce146987bdfb1fdfb96f0e7e39ec6789457c185b73f26b1fb3f",
+    "sha256": "8411241932535ca07ed899c9851d1eb6f068894edc31a0a3eef892cdf9a7da81",
     "source_id": "whitehouse_public_disclosures"
   },
-  "page_sha256": "fc939d3460873ce146987bdfb1fdfb96f0e7e39ec6789457c185b73f26b1fb3f",
+  "page_sha256": "8411241932535ca07ed899c9851d1eb6f068894edc31a0a3eef892cdf9a7da81",
   "page_url": "https://www.whitehouse.gov/disclosures/",
   "quarantine": [],
   "quarantine_count": 0,
@@ -874,17 +874,6 @@
       "link_label": "Meyer, Alexander",
       "report_year_from_label": null,
       "source_document_id": "wh-url:e817e6c176d93b0c98bde7c5",
-      "source_id": "whitehouse_public_disclosures",
-      "source_section": "Financial Disclosure Reports"
-    },
-    {
-      "classification_status": "requires_pdf_inspection",
-      "document_type_from_label": "278e_unspecified",
-      "document_url": "https://www.whitehouse.gov/wp-content/uploads/2025/06/Miller-Stephen.pdf",
-      "filer_name_from_label": "Miller, Stephen",
-      "link_label": "Miller, Stephen",
-      "report_year_from_label": null,
-      "source_document_id": "wh-url:63dbd5c72f942e8103907152",
       "source_id": "whitehouse_public_disclosures",
       "source_section": "Financial Disclosure Reports"
     },
@@ -4066,6 +4055,17 @@
       "source_document_id": "wh-url:be61d4fd25919cd38b13b549",
       "source_id": "whitehouse_public_disclosures",
       "source_section": "Transaction Reports"
+    },
+    {
+      "classification_status": "requires_pdf_inspection",
+      "document_type_from_label": "278e_unspecified",
+      "document_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/Miller-Stephen.pdf",
+      "filer_name_from_label": "Miller, Stephen",
+      "link_label": "Miller, Stephen",
+      "report_year_from_label": null,
+      "source_document_id": "wh-url:1e208b79cc4c037ffbef76a8",
+      "source_id": "whitehouse_public_disclosures",
+      "source_section": "Financial Disclosure Reports"
     }
   ],
   "schema_version": "whitehouse-public-disclosures-index/v1",
