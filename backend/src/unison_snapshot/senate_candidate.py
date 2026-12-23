@@ -1189,6 +1189,17 @@ def build_senate_candidate(
             retained_unbound.append({"transaction": formal, "page_number": None,
                 "reason": "current_report_not_qualified_legacy_formal_retained"})
             already_retained.add(formal["id"])
+    # Absence from a bounded catalog does not withdraw an already published
+    # filing. Preserve only filings outside this run's entire source census.
+    qualified_documents = {row["filing_id"] for row in transactions}
+    for formal in base.get("transactions", []):
+        if (formal.get("source_id") == "senate_efd" and
+                formal.get("filing_id") not in primary_superseded_documents and
+                formal.get("filing_id") not in qualified_documents and
+                formal["id"] not in seen_transactions and formal["id"] not in already_retained):
+            retained_unbound.append({"transaction": formal, "page_number": None,
+                "reason": "published_filing_without_qualified_replacement"})
+            already_retained.add(formal["id"])
     # Unbound formal records are references outside the physical row census.
     # Preserve them, with nearby new slots blocked above, without pretending a
     # guessed slot is an extra extracted or newly qualified transaction.
@@ -1298,7 +1309,7 @@ def build_senate_candidate(
         "retained_unbound_legacy_formal_count": len(retained_unbound),
         "retained_unbound_legacy_formals": [{"transaction_id": row["transaction"]["id"],
             "document_id": row["transaction"]["filing_id"],
-            "source_sha256": primary_by_document[row["transaction"]["filing_id"]]["source_sha256"],
+            "source_sha256": (primary_by_document.get(row["transaction"]["filing_id"]) or {}).get("source_sha256"),
             "page_number": row["page_number"], "reason": row["reason"]} for row in retained_unbound],
         **annual_audit,
         "qualified_rows": qualified_rows,

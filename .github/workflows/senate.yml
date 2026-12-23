@@ -310,6 +310,7 @@ jobs:
           parser_version="$(python -c "import json; print(json.load(open('$status'))['report_parser_version'])")"
           audit_temp="$RUNNER_TEMP/senate-efd-qualification.json"
           mkdir -p "$REVIEW_ROOT/candidates/sources"
+          git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
           PYTHONPATH=backend/src python -m unison_snapshot build-senate-candidate \
             --review-root "$REVIEW_ROOT" \
             --evidence-root "$EVIDENCE_ROOT" \
