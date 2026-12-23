@@ -9,6 +9,7 @@ import re
 
 from unison_snapshot.oge_annual_scan_cover import SCHEMA, observe_scan_cover, observe_native_cover_text
 from unison_snapshot.oge_whitehouse import ANNUAL_ARCHIVE_SCHEMA
+from unison_snapshot.oge import OgeCatalogError
 from unison_snapshot.oge_annual_runtime import controlled_scan_output_path, guard_scan_observation_output
 
 
@@ -64,7 +65,7 @@ def observe_failed_covers(evidence_root: Path, review_root: Path,
             observed.append({"document_id": document_id, "source_sha256": sha,
                              "path": target.relative_to(review).as_posix(),
                              "disposition": "observed"})
-        except (OSError, ValueError) as exc:
+        except (OSError, ValueError, OgeCatalogError) as exc:
             errors.append({"document_id": document_id, "source_sha256": sha,
                            "reason": str(exc)})
     summary = {
