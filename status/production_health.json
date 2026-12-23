@@ -173,7 +173,7 @@
     "status": "ready"
   },
   "blocking_sources": [],
-  "checked_at": "2026-12-23T05:21:26.642549+00:00",
+  "checked_at": "2026-12-23T05:37:44.591562+00:00",
   "integrity_failures": [],
   "issue_actions": [
     {
@@ -182,7 +182,7 @@
       "number": 291
     },
     {
-      "action": "updated_condition",
+      "action": "already_open",
       "key": "quality-summary:2026-W52",
       "number": 383
     }
@@ -203,7 +203,7 @@
   "quality_review_commit": "ad7973cb6be63ccd78f4e8dc7fd23a836e204509",
   "schema_version": "production-health/v1",
   "smoke": {
-    "checked_at": "2026-12-23T05:11:18.388049+00:00",
+    "checked_at": "2026-12-23T05:37:44.151367+00:00",
     "checks": [
       {
         "commit": "0f85ee3d99381186baa169dc0ccc96ea78a88ae9",
@@ -238,7 +238,7 @@
         "status": "passed"
       }
     ],
-    "client_sha256": "d8d2acc46b69a8ae0b1b2b93dd12f83a89181c4393f1b71c96719f1157ccd4a1",
+    "client_sha256": "dc713ca2a441f3add8f9e2f050e4e315b81c2c965e551547fc68992c3f5f8472",
     "commit": "0f85ee3d99381186baa169dc0ccc96ea78a88ae9",
     "failed_snapshots": {
       "1601bd05832883478d669e7259c7ec74a7a72b95eb40d9f5f1fdc7834c3e594c": {
