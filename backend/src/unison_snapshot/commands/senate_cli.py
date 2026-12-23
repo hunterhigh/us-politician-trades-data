@@ -31,8 +31,20 @@ def configure_build_senate_candidate(parser):
 
 
 def execute_build_senate_candidate(args):
-    result, audit = load_senate_candidate(
-        args.review_root, args.state_status, args.base,
+    # Supply the actual published predecessor for source-bound retention.
+    # The builder still constructs the current source projection independently.
+    from ..published_source import published_main
+    from ..senate_candidate import build_senate_candidate
+    from copy import deepcopy
+    base = json.loads(args.base.read_text(encoding="utf-8"))
+    if not base.get("transactions"):
+        board = published_main(Path.cwd())["board"]
+        base["transactions"] = [deepcopy(row) for row in board["transactions"]
+                                if row.get("source_id") == "senate_efd"]
+        ids = {row["person_id"] for row in base["transactions"]}
+        base["people"] = [deepcopy(row) for row in board["people"] if row["id"] in ids]
+    result, audit = build_senate_candidate(args.review_root,
+        json.loads(args.state_status.read_text(encoding="utf-8")), base,
         evidence_root=args.evidence_root)
     generated_at = result["meta"]["data_cutoff_at"]
     bundle = build(result, generated_at=generated_at, allow_production=True)
