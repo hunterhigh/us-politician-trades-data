@@ -1,7 +1,7 @@
 {
   "alerts": [
     {
-      "detail": "{\"detail\": \"Collection did not complete; prior successful waterlines retained.\", \"failed_step\": \"collect_catalog\", \"http_status\": null, \"last_attempt_at\": \"2026-12-23T03:38:13.947703+00:00\", \"last_successful_collection_at\": \"2026-12-07T13:58:00.205770+00:00\", \"stale\": true, \"status\": \"stale\", \"unhealthy_since\": \"2026-12-07T13:58:00.205770+00:00\", \"workflow_run_url\": \"https://github.com/hunterhigh/us-politician-trades-data/actions/runs/51237147454\"}",
+      "detail": "{\"detail\": \"Collection did not complete; prior successful waterlines retained.\", \"failed_step\": \"collect_catalog\", \"http_status\": null, \"last_attempt_at\": \"2026-12-23T03:58:13.085489+00:00\", \"last_successful_collection_at\": \"2026-12-07T13:58:00.205770+00:00\", \"stale\": true, \"status\": \"stale\", \"unhealthy_since\": \"2026-12-07T13:58:00.205770+00:00\", \"workflow_run_url\": \"https://github.com/hunterhigh/us-politician-trades-data/actions/runs/51239002950\"}",
       "key": "source:oge",
       "title": "[Health] oge collection blocked or stale"
     },
@@ -99,7 +99,7 @@
       "source": "oge"
     }
   ],
-  "checked_at": "2026-12-23T03:55:59.462140+00:00",
+  "checked_at": "2026-12-23T04:00:04.020681+00:00",
   "integrity_failures": [],
   "issue_actions": [
     {
@@ -211,13 +211,13 @@
       "detail": "Collection did not complete; prior successful waterlines retained.",
       "failed_step": "collect_catalog",
       "http_status": null,
-      "last_attempt_at": "2026-12-23T03:38:13.947703+00:00",
+      "last_attempt_at": "2026-12-23T03:58:13.085489+00:00",
       "last_successful_collection_at": "2026-12-07T13:58:00.205770+00:00",
       "qualified_cutoff_at": "2026-12-07T13:58:00.205770+00:00",
       "stale": true,
       "status": "stale",
       "unhealthy_since": "2026-12-07T13:58:00.205770+00:00",
-      "workflow_run_url": "https://github.com/hunterhigh/us-politician-trades-data/actions/runs/51237147454"
+      "workflow_run_url": "https://github.com/hunterhigh/us-politician-trades-data/actions/runs/51239002950"
     },
     "senate_efd": {
       "detail": "Authorized eFD PTR catalog and a bounded batch of report entrypoint responses were archived. Transaction facts remain unpublished.",
