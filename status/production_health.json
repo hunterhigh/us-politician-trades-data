@@ -161,7 +161,7 @@
     }
   ],
   "assembly": {
-    "attempted_at": "2026-12-23T05:04:59.520548+00:00",
+    "attempted_at": "2026-12-23T05:53:51.439292+00:00",
     "candidate_sha256": "4b22a6bfbe56c87c02ef1cb4dfd97f79173c294a076889a9c3987130744f6c7d",
     "data_cutoff_at": "2026-12-23T05:04:40.800007+00:00",
     "schema_version": "disclosure-assembly-status/v1",
@@ -173,7 +173,7 @@
     "status": "ready"
   },
   "blocking_sources": [],
-  "checked_at": "2026-12-23T05:37:44.591562+00:00",
+  "checked_at": "2026-12-23T05:59:30.018003+00:00",
   "integrity_failures": [],
   "issue_actions": [
     {
@@ -200,7 +200,7 @@
     "quality:oge:whitehouse_public",
     "quality:oge:oge_direct_278e"
   ],
-  "quality_review_commit": "ad7973cb6be63ccd78f4e8dc7fd23a836e204509",
+  "quality_review_commit": "069aedd76ffd8ed0f76cc84562adeb05fd742e60",
   "schema_version": "production-health/v1",
   "smoke": {
     "checked_at": "2026-12-23T05:37:44.151367+00:00",
