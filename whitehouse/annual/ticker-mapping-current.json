@@ -749,9 +749,9 @@
     }
   ],
   "annual_transaction_count": 6759,
-  "asset_master_sha256": "27b4180b4242ad1aa277a6b28697c52fcdd0fa61ce41ff7cfac82753ed2a1f6b",
-  "candidate_before_sha256": "9a371e7fddf3a40e93da69d41585a7da0435b7988be182b4b762bd5581e2a5fd",
-  "checked_at": "2026-12-25T11:00:33Z",
+  "asset_master_sha256": "60939fc1e332517056773dba496f5786a0d90f6026f367cfa839f47194a028fe",
+  "candidate_before_sha256": "83105d00ac1d35edfacc690d174e163444732043343941513102e304e2fb8642",
+  "checked_at": "2026-12-27T10:41:45Z",
   "mapped_asset_name_count": 1128,
   "mapping_count": 4540,
   "mappings": [
