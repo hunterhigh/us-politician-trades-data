@@ -456,6 +456,12 @@ def _build(metadata, pdf, inventory, *, parser_version=PARSER_VERSION):
 
 def parse_selected_native_contrast(archive_root, metadata_path, *, required=False):
     """Return None for an absent mechanism; active unknown never falls back."""
+    selected = _read_selected_native_contrast(archive_root, metadata_path, required=required)
+    return selected[0] if selected is not None else None
+
+
+def _read_selected_native_contrast(archive_root, metadata_path, *, required):
+    """Keep the selected report and its in-memory row projections together."""
     import pdfplumber
     metadata, path, content = _load(archive_root, metadata_path)
     try:
@@ -468,8 +474,7 @@ def parse_selected_native_contrast(archive_root, metadata_path, *, required=Fals
                     raise HouseIndexError('House native contrast source no longer selects this parser')
                 return None
             _selected_source(metadata, archive_root, metadata_path, path, content)
-            report, _ = _build(metadata, pdf, inventory, parser_version=plan['parser_version'])
-            return report
+            return _build(metadata, pdf, inventory, parser_version=plan['parser_version'])
     except HouseIndexError:
         raise
     except Exception as exc:
@@ -546,12 +551,17 @@ def bounded_legacy_unknown(archive_root, metadata_path):
 
 
 def qualify_native_contrast(extraction, identity, *, evidence_root, revision_ids=frozenset()):
-    from .house_ptr import qualify_automatic, QUALIFICATION_SCHEMA
-    fresh, (raw, reports) = _replay(extraction, evidence_root)
+    fresh, runtime = _replay(extraction, evidence_root)
     metadata_path = Path(evidence_root) / Path(extraction['source']['archive_path']).with_suffix('.json')
     current = plan_house_native_contrast(evidence_root, metadata_path)
     if current['parser_version'] != extraction['parser_version']:
         raise HouseIndexError('House native contrast current source selects a different parser')
+    return _qualify_replayed_contrast(fresh, runtime, identity, revision_ids)
+
+
+def _qualify_replayed_contrast(fresh, runtime, identity, revision_ids):
+    from .house_ptr import qualify_automatic, QUALIFICATION_SCHEMA
+    raw, reports = runtime
     good, bad, advisories, dispositions, revisions = [], [], [], [], []
     for original, disposition, report in zip(raw['transactions'], fresh['native_contrast_dispositions'], reports):
         reasons = list(disposition['reasons'])

@@ -160,16 +160,14 @@ def _merge_records(original, extra, proven_ids):
 
 def qualify_source_financial(extraction, identity, evidence_root, revision_ids=frozenset()):
     """Rebuild both source layers before the private existing financial phase."""
-    from .house_native_contrast import parse_selected_native_contrast, qualify_native_contrast
+    from .house_native_contrast import _read_selected_native_contrast, _qualify_replayed_contrast
     from .house_ptr import qualify_automatic
     if not isinstance(extraction, dict) or PROFILE_KEY not in extraction:
         raise HouseIndexError('House source financial qualification lacks its explicit profile')
     if not isinstance(revision_ids, frozenset):
         raise HouseIndexError('House source financial revision permissions must be a frozen set')
     root, metadata = _metadata_path(extraction, evidence_root)
-    base = parse_selected_native_contrast(root, metadata, required=True)
-    if base is None:
-        raise HouseIndexError('House source financial original no longer selects contrast')
+    base, runtime = _read_selected_native_contrast(root, metadata, required=True)
     profile_version = extraction[PROFILE_KEY].get('profile_version')
     fresh = augment_selected_native_contrast(root, metadata, base, profile_version=profile_version)
     if fresh != extraction:
@@ -177,7 +175,8 @@ def qualify_source_financial(extraction, identity, evidence_root, revision_ids=f
     reading = fresh[PROFILE_KEY]['source']
     raw, proofs = _source_report(base, reading)
     proven = {identifier for identifier, proof in proofs.items() if proof['status'] == 'observed'}
-    result = deepcopy(qualify_native_contrast(base, identity, evidence_root=root, revision_ids=revision_ids))
+    # The full profile comparison above binds these projections to this original.
+    result = deepcopy(_qualify_replayed_contrast(base, runtime, identity, revision_ids))
     if raw is None or not proven:
         result[PROFILE_KEY] = deepcopy(fresh[PROFILE_KEY])
         return result
