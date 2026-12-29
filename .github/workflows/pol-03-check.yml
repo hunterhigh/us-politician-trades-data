@@ -1,0 +1,41 @@
+name: POL-03 Senate table checks
+on:
+  push:
+    branches: [codex/pol-03-senate-terms]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect official Senate state tables (POL-03 R1, read only)
+        shell: bash
+        run: |
+          python - <<'PY'
+          import re, time
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  raise RuntimeError(f"{req.full_url} HTTP {code} redirect to {newurl}")
+
+          client = build_opener(NoRedirect)
+          for i, state in enumerate(("OK", "SC", "KY", "OH")):
+              if i:
+                  time.sleep(1)
+              url = f"https://www.senate.gov/states/{state}/senators.shtml"
+              with client.open(Request(url, headers={
+                  "User-Agent": "unison-senate-identity/0.2 (+https://github.com/hunterhigh/us-politician-trades-data)"
+              }), timeout=30) as response:
+                  print(state, response.status, response.geturl(), response.headers["Content-Type"])
+                  html = response.read().decode("utf-8")
+              table = re.search(r'<table\b[^>]*class="senatorTable"[^>]*>(.*?)</table>', html, re.S)[1]
+              print("table.senatorTable", re.findall(r"<th\b[^>]*>([^<]+)</th>", table)[:5])
+              rows = [re.findall(r"<td\b[^>]*>(.*?)</td>", tr, re.S)
+                      for tr in re.findall(r"<tr\b[^>]*>(.*?)</tr>", table, re.S) if "Present" in tr]
+              for row in rows:
+                  print(len(row), "cells, name in second column", row[1])
+                  assert len(row) == 5 and re.search(r'index=[A-Z]\d{6}"', row[1])
+              assert rows
+          PY
