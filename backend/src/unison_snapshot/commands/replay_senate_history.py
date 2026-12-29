@@ -72,11 +72,11 @@ def replay(workspace, documents, submitted_start_date, mode, limit, run, base, b
     roster_sha=status['roster']['sha256']
     if not re.fullmatch('[0-9a-f]{64}',roster_sha):raise ValueError('Senate roster hash is invalid')
     identity_arguments=[]
-    historical=status.get('historical_roster',{})
-    if historical.get('status')=='ok':
+    historical=status.get('senate_terms')
+    if historical:
         sha=historical['sha256']
         if not re.fullmatch('[0-9a-f]{64}',sha):raise ValueError('Historical identity roster hash is invalid')
-        identity_arguments=['--congress-roster',evidence/'senate_efd/congress_members'/sha/'roster.json']
+        identity_arguments=['--historical-roster',evidence/'senate_efd/terms'/(sha+'.roster.json')]
     command('match-senate-catalog','--discovery',path('discovery'),
         '--roster',evidence/'senate_efd/members'/(roster_sha+'.roster.json'),*identity_arguments,
         '--output',path('identities'))

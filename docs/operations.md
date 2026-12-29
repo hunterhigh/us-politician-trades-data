@@ -29,7 +29,7 @@ demo仅写`.local/demo`。修改后检查受影响路径，共享接口整合或
 
 ## 授权与配置
 
-Secrets只放在GitHub `production` environment：`ALPACA_API_KEY_ID`、`ALPACA_API_SECRET_KEY`、`TWELVE_DATA_API_KEY`及可选`CONGRESS_GOV_API_KEY`。不读取或记录真实值，不放入参数、URL、日志、Issue、HTML或Git。普通PR不取得生产Secrets。
+Secrets只放在GitHub `production` environment：`ALPACA_API_KEY_ID`、`ALPACA_API_SECRET_KEY`、`TWELVE_DATA_API_KEY`。不读取或记录真实值，不放入参数、URL、日志、Issue、HTML或Git。普通PR不取得生产Secrets。
 
 OGE采集必须同时满足`OGE_COLLECTION_ENABLED`及`OGE_TERMS_ACKNOWLEDGED`；Senate默认自动采集，使用既有采集及条款授权门禁；自动采集失败超过3天时使用人工下载、自动导入。变量必须在作业取得production环境后判断。行情还需`MARKET_DISTRIBUTION_AUTHORIZED`及对应供应商分发授权。Form 201需申请的原件仅记`request_required`，不自动申请。
 
@@ -75,6 +75,12 @@ House归档应按时间预算推进积压并保存检查点，不能永久停在
 ## 执行节奏
 
 执行节奏、停止规则及待决事项统一以[status.md](status.md)的最新决定为准。本轮按授权连续推进；普通小提交、测试或PR完成不自动结束整个交付。
+
+## Senate 历任名册
+
+先运行 Senate 的 `roster`，再运行 `ptr`。现任 XML 与各州 `senators.shtml` 均按内容哈希归档。首次读取 50 州，州请求间隔 1 秒。后续只读取缺页或在任编号与 XML 不一致的州，失败州记录在日志并沿用旧页。州页仍显示已离任者在任时，下次继续读取。
+
+PTR 使用现任名册和申报日处于任期开始至结束后 60 天内的历任名单。别名须由人打开官方人物页核对两种用名，采集器不访问人物链接。州页及汇总名单在 `evidence/senate_efd/terms/`，状态键为 `senate_terms`，review 沿用 `congress_roster_sha256` 绑定历史输入。回退代码后重新运行 `ptr`，旧版忽略 `senate_terms`，保留归档原件。
 
 ## Senate 自动采集失败超过3天时使用
 

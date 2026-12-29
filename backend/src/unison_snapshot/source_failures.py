@@ -7,7 +7,7 @@ import re
 from .codec import encode
 
 COLLECTIONS={'house_clerk':{'discover-house-index','discover-house-members'},
-    'senate_efd':{'discover-senate-efd','discover-senate-members','discover-congress-senate-members'},
+    'senate_efd':{'discover-senate-efd','discover-senate-members'},
     'oge':{'discover-oge'}}
 
 

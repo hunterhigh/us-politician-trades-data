@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+from .senate_terms import SOURCE as TERM_SOURCE, URL as TERM_URL
 from .senate import SenateEfdError
 from .senate_reports import ELECTRONIC_EXTRACTION_SCHEMA, electronic_ptr_source_ledger
 from .senate_paper import PAPER_EXTRACTION_SCHEMA
@@ -358,14 +359,15 @@ def _filed_date(raw: object) -> str:
 
 def _person(identity: dict) -> dict:
     person_id = identity.get("person_id")
-    display_name = identity.get("filer_name")
+    display_name = identity.get("roster_name", identity.get("filer_name"))
     official_name = identity.get("official_name")
     evidence_url = identity.get("evidence_url")
     parsed = urlsplit(evidence_url) if isinstance(evidence_url, str) else None
     if (not isinstance(person_id, str) or not re.fullmatch(r"senate:[A-Z][0-9]{6}", person_id) or
             not isinstance(display_name, str) or not display_name.strip() or
             not isinstance(official_name, str) or not parsed or parsed.scheme != "https" or
-            parsed.hostname != "bioguide.congress.gov"):
+            (parsed.hostname != "bioguide.congress.gov" and
+             evidence_url != TERM_URL.format(identity.get("state")))):
         raise SenateEfdError("Senate candidate identity is incomplete")
     # The archived paper catalog uppercases this filer's name. Preserve the
     # roster-backed spelling already published for the same person ID.
@@ -779,22 +781,21 @@ def build_senate_candidate(
         raise SenateEfdError("Senate review queue is not ready for a candidate")
     catalog_sha = status.get("catalog_sha256")
     roster_sha = status.get("identity_roster_sha256")
-    congress_roster_sha = status.get("identity_congress_roster_sha256")
-    state_historical_roster = state_status.get("historical_roster")
-    if congress_roster_sha is not None and (
+    historical_roster_sha = status.get("identity_congress_roster_sha256")
+    state_historical_roster = state_status.get("senate_terms")
+    if historical_roster_sha is not None and (
             not isinstance(state_historical_roster, dict) or
-            state_historical_roster.get("status") != "ok" or
-            state_historical_roster.get("source_id") != "congress_gov_members" or
-            state_historical_roster.get("sha256") != congress_roster_sha):
-        raise SenateEfdError("Senate Congress.gov roster does not match source state")
+            state_historical_roster.get("source_id") != TERM_SOURCE or
+            state_historical_roster.get("sha256") != historical_roster_sha):
+        raise SenateEfdError("Senate term roster does not match source state")
     parser_version = status.get("report_parser_version")
     identity_binding = hashlib.sha256(
-        f"{roster_sha}:{congress_roster_sha or ''}".encode("ascii")).hexdigest()
+        f"{roster_sha}:{historical_roster_sha or ''}".encode("ascii")).hexdigest()
     identity_path = (review_root / "senate_efd" / "identities" /
                      str(catalog_sha) / f"{identity_binding}.json")
     legacy_identity_path = (review_root / "senate_efd" / "identities" /
                             str(catalog_sha) / f"{roster_sha}.json")
-    if congress_roster_sha is None and not identity_path.is_file() and legacy_identity_path.is_file():
+    if historical_roster_sha is None and not identity_path.is_file() and legacy_identity_path.is_file():
         identity_path = legacy_identity_path
     identities_doc = _read_json(
         identity_path,
@@ -805,10 +806,10 @@ def build_senate_candidate(
             identities_doc.get("source_id") != "senate_efd" or
             identities_doc.get("catalog_sha256") != catalog_sha or
             identities_doc.get("roster_sha256") != roster_sha or
-            identities_doc.get("congress_roster_sha256") != congress_roster_sha or
-            (congress_roster_sha is not None and
-             (not isinstance(congress_roster_sha, str) or
-              not re.fullmatch(r"[0-9a-f]{64}", congress_roster_sha))) or
+            identities_doc.get("congress_roster_sha256") != historical_roster_sha or
+            (historical_roster_sha is not None and
+             (not isinstance(historical_roster_sha, str) or
+              not re.fullmatch(r"[0-9a-f]{64}", historical_roster_sha))) or
             not isinstance(identities, list) or
             identities_doc.get("report_count") != status.get("catalog_record_count")):
         raise SenateEfdError("Senate identity batch does not match review status")
@@ -1013,8 +1014,8 @@ def build_senate_candidate(
                 identity.get("match_class") not in {"exact", "alias"} or
                 identity.get("status") != "matched_automatically" or
                 identity.get("roster_sha256") != roster_sha or
-                (congress_roster_sha is not None and
-                 identity.get("congress_roster_sha256") != congress_roster_sha)):
+                (historical_roster_sha is not None and
+                 identity.get("congress_roster_sha256") != historical_roster_sha)):
             reason = ("identity_unresolved" if isinstance(identity, dict) and
                       identity.get("match_class") == "unresolved" else
                       "identity_not_automatically_matched")
@@ -1267,7 +1268,7 @@ def build_senate_candidate(
         "source_id": "senate_efd",
         "catalog_sha256": catalog_sha,
         "roster_sha256": roster_sha,
-        "congress_roster_sha256": congress_roster_sha,
+        "congress_roster_sha256": historical_roster_sha,
         "identity_binding_sha256": identity_binding,
         "parser_version": parser_version,
         "data_cutoff_at": cutoff,

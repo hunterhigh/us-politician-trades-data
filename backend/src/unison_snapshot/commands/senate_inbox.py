@@ -203,12 +203,16 @@ def receive(args):
                                  'acquisition': 'manual_browser', 'artifact_role': 'manual_report_index'}
         write(evidence / f'senate_efd/catalog/{sha}.json', discovery['metadata'])
         write(review / f'senate_efd/discoveries/{sha}.json', discovery)
-        roster_sha = status['identity_roster_sha256']
+        prior = read(state / 'status/senate_efd.json')
+        roster_sha = prior['roster']['sha256']
         roster = read(evidence / f'senate_efd/members/{roster_sha}.roster.json')
-        congress_sha = status.get('identity_congress_roster_sha256')
-        congress = read(evidence / f'senate_efd/congress_members/{congress_sha}/roster.json') if congress_sha else None
-        identities = build_catalog_identities(discovery, roster, congress)
-        binding = hashlib.sha256(f"{roster_sha}:{congress_sha or ''}".encode()).hexdigest()
+        term_sha = prior.get('senate_terms', {}).get('sha256')
+        history = read(evidence / f'senate_efd/terms/{term_sha}.roster.json') if term_sha else None
+        identities = build_catalog_identities(discovery, roster, history)
+        binding = hashlib.sha256(f"{roster_sha}:{term_sha or ''}".encode()).hexdigest()
+        status['identity_roster_sha256'] = roster_sha
+        if term_sha:
+            status['identity_congress_roster_sha256'] = term_sha
         write(review / f'senate_efd/identities/{sha}/{binding}.json', identities)
         status.update(catalog_sha256=sha, catalog_record_count=len(reports), generated_at=now,
             acquisition='manual_browser', identity_binding_sha256=binding,
@@ -219,7 +223,6 @@ def receive(args):
             report_source_sha256={k:v['source_sha256'] for k,v in {**failed, **extracted}.items()},
             detail='Maintainer-saved PTR originals imported; existing annual and PTR inventory retained.')
         write(review / 'status/senate_efd.json', status)
-        prior = read(state / 'status/senate_efd.json')
         previous_cutoff = read(review / 'candidates/sources/senate_efd-current.json')['meta']['data_cutoff_at']
         latest_filed = max(r['filed_date'] for r in result['imported']) + 'T00:00:00+00:00'
         cutoff = max((previous_cutoff, latest_filed),

@@ -66,8 +66,6 @@ def record_gate(state, run, now):
 
 def record_roster(state, run, now):
     roster = json.loads((run / 'senate-members.json').read_text(encoding='utf-8'))
-    congress_path = run / 'congress-senate-members.json'
-    congress = json.loads(congress_path.read_text(encoding='utf-8')) if congress_path.is_file() else None
     target = state / 'status/senate_efd.json'
     prior = json.loads(target.read_text(encoding='utf-8')) if target.is_file() else {}
     gate = prior.get('gate', {'schema_version': 'senate-efd-source-gate/v1',
@@ -80,10 +78,8 @@ def record_roster(state, run, now):
         'roster': {'status': 'ok', 'record_count': len(roster['members']),
                    'sha256': roster['metadata']['sha256'], 'retrieved_at': roster['metadata']['retrieved_at']},
         'detail': prior.get('detail', 'Official Senate identity roster archived. eFD report collection remains disabled.')}
-    if congress is not None:
-        value['historical_roster'] = {'status': 'ok', 'source_id': 'congress_gov_members',
-            'congress': congress['metadata']['congress'], 'record_count': len(congress['members']),
-            'sha256': congress['metadata']['sha256'], 'retrieved_at': congress['metadata']['retrieved_at']}
+    if 'senate_terms' in roster:
+        value['senate_terms'] = roster['senate_terms']
     write_text(target, json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')))
 
 def record_failure(state, run, now, source_status='', collect_outcome='failure', run_url='', summary=None):
@@ -158,8 +154,8 @@ def record_collected(state, run, now):
         'detail': ('Authorized eFD PTR catalog and a bounded batch of report entrypoint '
                    'responses were archived. Transaction facts remain unpublished.'),
     }
-    if 'historical_roster' in prior:
-        value['historical_roster'] = prior['historical_roster']
+    if 'senate_terms' in prior:
+        value['senate_terms'] = prior['senate_terms']
     target.parent.mkdir(parents=True, exist_ok=True)
     content = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     write_text(target, content)
@@ -184,10 +180,10 @@ def record_review(review, run, now):
     roster_sha = identities.get('roster_sha256')
     if not isinstance(roster_sha, str) or len(roster_sha) != 64:
         raise SystemExit('Senate eFD identity batch has no valid roster hash')
-    congress_roster_sha = identities.get('congress_roster_sha256')
-    if congress_roster_sha is not None and (
-            not isinstance(congress_roster_sha, str) or len(congress_roster_sha) != 64):
-        raise SystemExit('Senate eFD identity batch has no valid Congress.gov roster hash')
+    historical_roster_sha = identities.get('congress_roster_sha256')
+    if historical_roster_sha is not None and (
+            not isinstance(historical_roster_sha, str) or len(historical_roster_sha) != 64):
+        raise SystemExit('Senate eFD identity batch has no valid Senate term roster hash')
     target = review / 'senate_efd' / 'discoveries' / f'{sha}.json'
     target.parent.mkdir(parents=True, exist_ok=True)
     content = json.dumps(discovery, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
@@ -195,7 +191,7 @@ def record_review(review, run, now):
         raise SystemExit('Senate eFD discovery conflicts with its content hash')
     write_text(target, content)
     identity_binding = hashlib.sha256(
-        f"{roster_sha}:{congress_roster_sha or ''}".encode('ascii')).hexdigest()
+        f"{roster_sha}:{historical_roster_sha or ''}".encode('ascii')).hexdigest()
     identity_target = review / 'senate_efd' / 'identities' / sha / f'{identity_binding}.json'
     identity_target.parent.mkdir(parents=True, exist_ok=True)
     identity_content = json.dumps(
@@ -261,8 +257,8 @@ def record_review(review, run, now):
                    f"{evidence_count} electronic reports parsed into {transaction_count} transactions; "
                    f"{report_failure_count} current-parser failures remain."),
     }
-    if congress_roster_sha:
-        status['identity_congress_roster_sha256'] = congress_roster_sha
+    if historical_roster_sha:
+        status['identity_congress_roster_sha256'] = historical_roster_sha
     status_path = review / 'status' / 'senate_efd.json'
     status_path.parent.mkdir(parents=True, exist_ok=True)
     write_text(status_path, json.dumps(status, ensure_ascii=False, sort_keys=True, separators=(',', ':')))
