@@ -4,11 +4,11 @@
   "annual_part7_overlap_count": 25,
   "base_transaction_count": 5400,
   "candidate_is_append_only": true,
-  "candidate_sha256": "5497860597097d833ab905be7e200b411a3da9d5d41825a2dda9f811de731cd2",
+  "candidate_sha256": "6fa5c89e8eb23ccef26eec857503a7df0f0284a39fa9bd0e2b3b973318df5d12",
   "candidate_transaction_count": 7103,
   "catalog_report_count": 83,
   "catalog_sha256": "63d4f91c3f36ec417e8751aba24dd720a64b40028cdd4d50dd9eb6eaa373c0df",
-  "data_cutoff_at": "2026-12-28T11:59:08.574019+00:00",
+  "data_cutoff_at": "2026-12-29T12:01:51.972758+00:00",
   "existing_transaction_mutation_count": 0,
   "extraction_failure_count": 0,
   "promoted_report_count": 38,
@@ -1718,7 +1718,7 @@
     "oge-278t:ff92b09ef985b0f6804ce92f",
     "oge-278t:ffa9df785a2abdbaf7e4566b"
   ],
-  "pure_oge_candidate_sha256": "3a69b7d2d7e5cf30fe4103c95c425bea23c45f5c9e72528f926ba8f0d17c1fcf",
+  "pure_oge_candidate_sha256": "415e6cdf75b5bb7c0e208ccaa61aea4a63827926e87e7747ae544954016f6168",
   "quarantined_row_count": 8222,
   "report_count": 83,
   "reports": [
