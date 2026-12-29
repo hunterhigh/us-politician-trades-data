@@ -46,27 +46,6 @@
         },
         {
           "baseline_comparable": true,
-          "cohort": "027035f40fe6c83014be7ef78376b88a726e5f4984db6b5f7b98d419aac3b9e3",
-          "increased_metrics": [],
-          "new_unknown_layout_count": 0,
-          "new_unknown_layouts": [],
-          "report_count": 174,
-          "report_quarantine": {
-            "denominator": 150,
-            "numerator": 26
-          },
-          "row_quarantine": {
-            "denominator": 1936,
-            "numerator": 1010
-          },
-          "scope_id": "senate_ptr",
-          "source": "senate_efd",
-          "unknown_layout_count": 0,
-          "unknown_row_report_count": 7,
-          "week": "2026-W53"
-        },
-        {
-          "baseline_comparable": true,
           "cohort": "47d70a9bb766ff7e8703654d3836ff5f7b37ae9cb7719c68ec57518130881009",
           "increased_metrics": [],
           "new_unknown_layout_count": 0,
@@ -92,7 +71,7 @@
           "increased_metrics": [],
           "new_unknown_layout_count": 0,
           "new_unknown_layouts": [],
-          "report_count": 4701,
+          "report_count": 4700,
           "report_quarantine": {
             "denominator": 0,
             "numerator": 0
@@ -104,7 +83,7 @@
           "scope_id": "oge_request_278t",
           "source": "oge",
           "unknown_layout_count": 0,
-          "unknown_row_report_count": 4701,
+          "unknown_row_report_count": 4700,
           "week": "2026-W53"
         },
         {
@@ -148,43 +127,59 @@
           "unknown_layout_count": 0,
           "unknown_row_report_count": 12,
           "week": "2026-W53"
+        },
+        {
+          "baseline_comparable": true,
+          "cohort": "027035f40fe6c83014be7ef78376b88a726e5f4984db6b5f7b98d419aac3b9e3",
+          "increased_metrics": [],
+          "new_unknown_layout_count": 0,
+          "new_unknown_layouts": [],
+          "report_count": 174,
+          "report_quarantine": {
+            "denominator": 150,
+            "numerator": 26
+          },
+          "row_quarantine": {
+            "denominator": 1936,
+            "numerator": 1010
+          },
+          "scope_id": "senate_ptr",
+          "source": "senate_efd",
+          "unknown_layout_count": 0,
+          "unknown_row_report_count": 7,
+          "week": "2026-W53"
         }
       ],
-      "detail": "[{\"baseline_comparable\": true, \"cohort\": \"c59674c3e02a872505ef5027aedf5a33b487af8b612dc2337cca5c608520ba2e\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 1051, \"report_quarantine\": {\"denominator\": 971, \"numerator\": 83}, \"row_quarantine\": {\"denominator\": 13618, \"numerator\": 1798}, \"scope_id\": \"house_ptr\", \"source\": \"house_clerk\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 80, \"week\": \"2026-W53\"}, {\"baseline_comparable\": true, \"cohort\": \"57912edca6b718a678134ed523b30e3fa165711a960564fef6250e172e1e74a0\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 425, \"report_quarantine\": {\"denominator\": 388, \"numerator\": 13}, \"row_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"scope_id\": \"house_annual\", \"source\": \"house_clerk\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 425, \"week\": \"2026-W53\"}, {\"baseline_comparable\": true, \"cohort\": \"027035f40fe6c83014be7ef78376b88a726e5f4984db6b5f7b98d419aac3b9e3\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 174, \"report_quarantine\": {\"denominator\": 150, \"numerator\": 26}, \"row_quarantine\": {\"denominator\": 1936, \"numerator\": 1010}, \"scope_id\": \"senate_ptr\", \"source\": \"senate_efd\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 7, \"week\": \"2026-W53\"}, {\"baseline_comparable\": true, \"cohort\": \"47d70a9bb766ff7e8703654d3836ff5f7b37ae9cb7719c68ec57518130881009\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 353, \"report_quarantine\": {\"denominator\": 353, \"numerator\": 26}, \"row_quarantine\": {\"denominator\": 6254, \"numerator\": 854}, \"scope_id\": \"oge_direct_278t\", \"source\": \"oge\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 0, \"week\": \"2026-W53\"}, {\"baseline_comparable\": true, \"cohort\": \"47d70a9bb766ff7e8703654d3836ff5f7b37ae9cb7719c68ec57518130881009\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 4701, \"report_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"row_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"scope_id\": \"oge_request_278t\", \"source\": \"oge\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 4701, \"week\": \"2026-W53\"}, {\"baseline_comparable\": true, \"cohort\": \"be189b2b0b9c7f9412f0e7da6018833691b5095bbbd0daf0a7b243c4df51d021\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 376, \"report_quarantine\": {\"denominator\": 185, \"numerator\": 118}, \"row_quarantine\": {\"denominator\": 9925, \"numerator\": 8222}, \"scope_id\": \"whitehouse_public\", \"source\": \"oge\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 293, \"week\": \"2026-W53\"}, {\"baseline_comparable\": true, \"cohort\": \"063f84635fd11f919ade850e8dc0c1c44e7aa37ddff3de2e61e4dc03d56809a2\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 12, \"report_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"row_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"scope_id\": \"oge_direct_278e\", \"source\": \"oge\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 12, \"week\": \"2026-W53\"}]",
+      "detail": "[{\"baseline_comparable\": true, \"cohort\": \"c59674c3e02a872505ef5027aedf5a33b487af8b612dc2337cca5c608520ba2e\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 1051, \"report_quarantine\": {\"denominator\": 971, \"numerator\": 83}, \"row_quarantine\": {\"denominator\": 13618, \"numerator\": 1798}, \"scope_id\": \"house_ptr\", \"source\": \"house_clerk\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 80, \"week\": \"2026-W53\"}, {\"baseline_comparable\": true, \"cohort\": \"57912edca6b718a678134ed523b30e3fa165711a960564fef6250e172e1e74a0\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 425, \"report_quarantine\": {\"denominator\": 388, \"numerator\": 13}, \"row_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"scope_id\": \"house_annual\", \"source\": \"house_clerk\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 425, \"week\": \"2026-W53\"}, {\"baseline_comparable\": true, \"cohort\": \"47d70a9bb766ff7e8703654d3836ff5f7b37ae9cb7719c68ec57518130881009\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 353, \"report_quarantine\": {\"denominator\": 353, \"numerator\": 26}, \"row_quarantine\": {\"denominator\": 6254, \"numerator\": 854}, \"scope_id\": \"oge_direct_278t\", \"source\": \"oge\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 0, \"week\": \"2026-W53\"}, {\"baseline_comparable\": true, \"cohort\": \"47d70a9bb766ff7e8703654d3836ff5f7b37ae9cb7719c68ec57518130881009\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 4700, \"report_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"row_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"scope_id\": \"oge_request_278t\", \"source\": \"oge\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 4700, \"week\": \"2026-W53\"}, {\"baseline_comparable\": true, \"cohort\": \"be189b2b0b9c7f9412f0e7da6018833691b5095bbbd0daf0a7b243c4df51d021\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 376, \"report_quarantine\": {\"denominator\": 185, \"numerator\": 118}, \"row_quarantine\": {\"denominator\": 9925, \"numerator\": 8222}, \"scope_id\": \"whitehouse_public\", \"source\": \"oge\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 293, \"week\": \"2026-W53\"}, {\"baseline_comparable\": true, \"cohort\": \"063f84635fd11f919ade850e8dc0c1c44e7aa37ddff3de2e61e4dc03d56809a2\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 12, \"report_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"row_quarantine\": {\"denominator\": 0, \"numerator\": 0}, \"scope_id\": \"oge_direct_278e\", \"source\": \"oge\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 12, \"week\": \"2026-W53\"}, {\"baseline_comparable\": true, \"cohort\": \"027035f40fe6c83014be7ef78376b88a726e5f4984db6b5f7b98d419aac3b9e3\", \"increased_metrics\": [], \"new_unknown_layout_count\": 0, \"new_unknown_layouts\": [], \"report_count\": 174, \"report_quarantine\": {\"denominator\": 150, \"numerator\": 26}, \"row_quarantine\": {\"denominator\": 1936, \"numerator\": 1010}, \"scope_id\": \"senate_ptr\", \"source\": \"senate_efd\", \"unknown_layout_count\": 0, \"unknown_row_report_count\": 7, \"week\": \"2026-W53\"}]",
       "key": "quality-summary:2026-W53",
       "title": "[Quality] Weekly isolation summary 2026-W53"
     }
   ],
   "assembly": {
-    "attempted_at": "2026-12-28T12:02:54.800888+00:00",
-    "candidate_sha256": "1e550ceec32fa6f8e1fa9abd1a1879d503f310d51cde1fdbdbce395d0caaf18f",
-    "data_cutoff_at": "2026-12-28T11:59:08.574019+00:00",
+    "attempted_at": "2026-12-29T12:05:04.665556+00:00",
+    "candidate_sha256": "0e944df714f3ce4bd333226fabb002749ba2c48eabc82d7cf7fce52a71d67f7f",
+    "data_cutoff_at": "2026-12-29T12:01:51.972758+00:00",
     "schema_version": "disclosure-assembly-status/v1",
     "source_cutoffs": {
-      "house_clerk": "2026-12-28T11:49:58+00:00",
-      "oge": "2026-12-28T11:59:08.574019+00:00",
-      "senate_efd": "2026-12-28T09:53:53.549506+00:00"
+      "house_clerk": "2026-12-29T11:17:26+00:00",
+      "oge": "2026-12-29T12:01:51.972758+00:00",
+      "senate_efd": "2026-12-29T09:41:59.505677+00:00"
     },
     "status": "ready"
   },
   "blocking_sources": [],
-  "checked_at": "2026-12-28T12:16:39.274035+00:00",
+  "checked_at": "2026-12-29T12:17:50.414558+00:00",
   "integrity_failures": [],
   "issue_actions": [
     {
-      "action": "created",
+      "action": "updated_condition",
       "key": "quality-summary:2026-W53",
       "number": 388
-    },
-    {
-      "action": "closed",
-      "key": "quality-summary:2026-W52",
-      "number": 383
     }
   ],
-  "last_successful_publication_check_at": "2026-12-28T12:13:23Z",
+  "last_successful_publication_check_at": "2026-12-29T12:14:34Z",
   "publication": "sources_recovered",
-  "published_at": "2026-12-28T12:07:46Z",
+  "published_at": "2026-12-29T12:09:44Z",
   "quality_complete": true,
   "quality_observed_scopes": [
     "quality:house_clerk:house_ptr",
@@ -195,37 +190,37 @@
     "quality:oge:whitehouse_public",
     "quality:oge:oge_direct_278e"
   ],
-  "quality_review_commit": "fe8e2169cc9e29b61169712050859e3564aa5549",
+  "quality_review_commit": "92d5d993eb57815eb5954eb7681c6e0c55db6734",
   "schema_version": "production-health/v1",
   "smoke": {
-    "checked_at": "2026-12-28T12:16:38.862468+00:00",
+    "checked_at": "2026-12-29T12:17:49.976160+00:00",
     "checks": [
       {
-        "commit": "f2351992ef257873ada45240c4404f2f2f5f3041",
+        "commit": "ba3c681bba104d1a21087cce18112fcf4b657444",
         "mode": "dashboard",
         "person_id": null,
-        "snapshot_id": "3d9fd2abdb54076a35bdef57ea4484089ea057073c467212f880209ff87db6cb",
+        "snapshot_id": "fb05c10e869b5cc64a67bdd66981bff5c259f6951d942a302e19768b6174bb74",
         "status": "passed"
       },
       {
-        "commit": "f2351992ef257873ada45240c4404f2f2f5f3041",
+        "commit": "ba3c681bba104d1a21087cce18112fcf4b657444",
         "mode": "person",
         "person_id": "house:M001157",
-        "snapshot_id": "3d9fd2abdb54076a35bdef57ea4484089ea057073c467212f880209ff87db6cb",
+        "snapshot_id": "fb05c10e869b5cc64a67bdd66981bff5c259f6951d942a302e19768b6174bb74",
         "status": "passed"
       },
       {
-        "commit": "f2351992ef257873ada45240c4404f2f2f5f3041",
+        "commit": "ba3c681bba104d1a21087cce18112fcf4b657444",
         "mode": "person",
         "person_id": "senate:W000805",
-        "snapshot_id": "3d9fd2abdb54076a35bdef57ea4484089ea057073c467212f880209ff87db6cb",
+        "snapshot_id": "fb05c10e869b5cc64a67bdd66981bff5c259f6951d942a302e19768b6174bb74",
         "status": "passed"
       },
       {
-        "commit": "f2351992ef257873ada45240c4404f2f2f5f3041",
+        "commit": "ba3c681bba104d1a21087cce18112fcf4b657444",
         "mode": "person",
         "person_id": "oge:076544f8ba0638cf",
-        "snapshot_id": "3d9fd2abdb54076a35bdef57ea4484089ea057073c467212f880209ff87db6cb",
+        "snapshot_id": "fb05c10e869b5cc64a67bdd66981bff5c259f6951d942a302e19768b6174bb74",
         "status": "passed"
       },
       {
@@ -234,33 +229,33 @@
       }
     ],
     "client_sha256": "e327046741a65badecd3c8b0994ed715c7af822728f41eda988f4d308b2188ab",
-    "commit": "f2351992ef257873ada45240c4404f2f2f5f3041",
+    "commit": "ba3c681bba104d1a21087cce18112fcf4b657444",
     "failed_snapshots": {
       "1601bd05832883478d669e7259c7ec74a7a72b95eb40d9f5f1fdc7834c3e594c": {
         "checked_at": "2026-11-14T11:59:14.314920+00:00",
         "commit": "4abab3de72ba1c74c24829b94bf1447961c0ec25"
       }
     },
-    "last_good_commit": "f2351992ef257873ada45240c4404f2f2f5f3041",
+    "last_good_commit": "ba3c681bba104d1a21087cce18112fcf4b657444",
     "recovery": {
       "action": "none",
       "reason": "passed"
     },
     "rollback_requested_for": "4abab3de72ba1c74c24829b94bf1447961c0ec25",
     "schema_version": "publication-smoke/v1",
-    "snapshot_id": "3d9fd2abdb54076a35bdef57ea4484089ea057073c467212f880209ff87db6cb",
+    "snapshot_id": "fb05c10e869b5cc64a67bdd66981bff5c259f6951d942a302e19768b6174bb74",
     "status": "passed"
   },
   "snapshot_changed": true,
-  "snapshot_id": "3d9fd2abdb54076a35bdef57ea4484089ea057073c467212f880209ff87db6cb",
+  "snapshot_id": "fb05c10e869b5cc64a67bdd66981bff5c259f6951d942a302e19768b6174bb74",
   "sources": {
     "house_clerk": {
       "detail": null,
       "failed_step": null,
       "http_status": null,
-      "last_attempt_at": "2026-12-28T11:49:58+00:00",
-      "last_successful_collection_at": "2026-12-28T11:49:58+00:00",
-      "qualified_cutoff_at": "2026-12-28T11:49:58+00:00",
+      "last_attempt_at": "2026-12-29T11:17:26+00:00",
+      "last_successful_collection_at": "2026-12-29T11:17:26+00:00",
+      "qualified_cutoff_at": "2026-12-29T11:17:26+00:00",
       "stale": false,
       "status": "ok",
       "unhealthy_since": null,
@@ -270,23 +265,23 @@
       "detail": "Only catalog-listed direct PDFs were collected; Form 201 requests remain excluded.",
       "failed_step": null,
       "http_status": null,
-      "last_attempt_at": "2026-12-28T11:59:23.961407+00:00",
-      "last_successful_collection_at": "2026-12-28T11:59:08.574019+00:00",
-      "qualified_cutoff_at": "2026-12-28T11:59:08.574019+00:00",
+      "last_attempt_at": "2026-12-29T12:02:05.605981+00:00",
+      "last_successful_collection_at": "2026-12-29T12:01:51.972758+00:00",
+      "qualified_cutoff_at": "2026-12-29T12:01:51.972758+00:00",
       "stale": false,
       "status": "ok",
       "unhealthy_since": null,
-      "workflow_run_url": "https://github.com/hunterhigh/us-politician-trades-data/actions/runs/52289659441"
+      "workflow_run_url": "https://github.com/hunterhigh/us-politician-trades-data/actions/runs/52515572507"
     },
     "senate_efd": {
       "detail": "Authorized eFD PTR catalog and a bounded batch of report entrypoint responses were archived. Transaction facts remain unpublished.",
       "failed_step": null,
       "grace_active": false,
       "http_status": null,
-      "last_attempt_at": "2026-12-28T09:53:53.549506+00:00",
-      "last_successful_collection_at": "2026-12-28T09:53:53.549506+00:00",
+      "last_attempt_at": "2026-12-29T09:41:59.505677+00:00",
+      "last_successful_collection_at": "2026-12-29T09:41:59.505677+00:00",
       "max_stale_days": 30,
-      "qualified_cutoff_at": "2026-12-28T09:53:53.549506+00:00",
+      "qualified_cutoff_at": "2026-12-29T09:41:59.505677+00:00",
       "stale": false,
       "status": "ok",
       "unhealthy_since": null,
