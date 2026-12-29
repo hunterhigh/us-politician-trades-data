@@ -1,4 +1,5 @@
 """Official House Clerk current-member roster and conservative identity suggestions."""
+from bisect import bisect_right
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 import hashlib
@@ -142,6 +143,30 @@ def discover_members(root: Path, *, client: HouseMemberClient | None = None) -> 
     published, members = parse_members(content)
     metadata = archive_members(root, content, headers, members, published)
     return {"metadata": metadata, "members": [asdict(member) for member in members]}
+
+
+def load_rosters(evidence_root: Path, *, required: bool = True) -> list[dict]:
+    """Oldest first, using the Clerk's publication date before archive metadata."""
+    def order(roster):
+        meta = roster["metadata"]
+        return meta["published_date"], datetime.fromisoformat(meta["retrieved_at"]), meta["sha256"]
+
+    rosters = [json.loads(path.read_bytes())
+               for path in evidence_root.glob("house_clerk/members/*.roster.json")]
+    if required and not rosters:
+        raise HouseIndexError("House official member roster is missing")
+    return sorted(rosters, key=order)
+
+
+def suggest_filing_identity(extraction: dict, rosters: list[dict]) -> dict:
+    """Try the closest prior rosters first, then later ones in chronological order."""
+    filed = extraction["source"].get("filed_date") or ""
+    split = bisect_right(rosters, filed, key=lambda roster: roster["metadata"]["published_date"])
+    for roster in [*reversed(rosters[:split]), *rosters[split:]]:
+        result = suggest_identity(extraction, roster)
+        if result["status"] == "matched_automatically":
+            break
+    return result
 
 
 def _name_key(value: str) -> tuple[str, str] | None:

@@ -9,7 +9,7 @@ from ..house import HouseIndexClient, discover
 from ..house_ptr import parse_archived_pdf, qualify_automatic
 from ..house_paper_pipeline import bridge_paper_batch
 from ..house_sync import plan_checkpoint
-from ..house_members import HouseMemberClient, discover_members, suggest_identity
+from ..house_members import HouseMemberClient, discover_members, load_rosters, suggest_filing_identity
 from ..house_candidate import load_house_candidate
 from ..house_holdings import HouseFinancialDocumentClient, archive_indexed_financial_report, parse_archived_financial_report, qualify_financial_report
 from ..legacy import load
@@ -290,19 +290,40 @@ def execute_discover_house_members(args):
 def configure_suggest_house_identity(parser):
     identity = parser
     identity.add_argument("--extraction", type=Path, required=True)
-    identity.add_argument("--members", type=Path, required=True)
+    identity.add_argument("--evidence-root", type=Path, required=True)
     identity.add_argument("--output", type=Path, required=True)
 
 
 def execute_suggest_house_identity(args):
     extraction = json.loads(args.extraction.read_text(encoding="utf-8"))
-    roster = json.loads(args.members.read_text(encoding="utf-8"))
-    result = suggest_identity(extraction, roster)
+    result = suggest_filing_identity(extraction, load_rosters(args.evidence_root))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(encode(result))
     print(json.dumps({"document_id": result["document_id"], "status": result["status"],
                       "person_id": result.get("person_id"),
                       "output": str(args.output.resolve())}))
+
+
+def configure_suggest_house_identity_batch(parser):
+    parser.add_argument("--review-root", type=Path, required=True)
+    parser.add_argument("--evidence-root", type=Path, required=True)
+    parser.add_argument("--year", type=int, required=True)
+
+
+def execute_suggest_house_identity_batch(args):
+    root = args.review_root / "house_clerk"
+    extractions = root / "extractions"
+    paths = sorted((extractions / str(args.year)).rglob("*.json"))
+    rosters = load_rosters(args.evidence_root) if paths else []
+    counts = {"matched": 0, "unresolved": 0, "changed": 0}
+    for path in paths:
+        result = suggest_filing_identity(json.loads(path.read_bytes()), rosters)
+        counts["matched" if result["status"] == "matched_automatically" else "unresolved"] += 1
+        output = root / "identities" / path.relative_to(extractions)
+        if not output.is_file() or output.read_bytes() != encode(result):
+            _write_atomic(output, result)
+            counts["changed"] += 1
+    print(json.dumps(counts))
 
 
 def configure_plan_house_ptr_sync(parser):
@@ -338,6 +359,7 @@ COMMANDS = {
     'build-house-candidate': (configure_build_house_candidate, execute_build_house_candidate),
     'discover-house-members': (configure_discover_house_members, execute_discover_house_members),
     'suggest-house-identity': (configure_suggest_house_identity, execute_suggest_house_identity),
+    'suggest-house-identity-batch': (configure_suggest_house_identity_batch, execute_suggest_house_identity_batch),
     'plan-house-ptr-sync': (configure_plan_house_ptr_sync, execute_plan_house_ptr_sync),
 }
 
