@@ -1,6 +1,6 @@
 # 运行与恢复
 
-当前生效结果、待完成项及授权见 [status.md](status.md)，事实与消费边界见 [data-contract.md](data-contract.md)。集成源码在 `code`，生产数据在 `main`；PR293 已完成源码切换。开发分支和本机工作树不代表生产版本。修改工作流、PR通过与实际部署分别表述。
+当前生效结果、待完成项及授权见 [status.md](status.md)，事实与消费边界见 [data-contract.md](data-contract.md)。集成源码在 `code`，生产数据在 `main`。开发分支和本机工作树不代表生产版本。修改工作流、PR通过与实际部署分别表述。
 
 ## 入口与环境
 
@@ -60,7 +60,7 @@ OGE重复观察更新成功采集时间，内容寻址原件的首次归档时�
 
 House归档应按时间预算推进积压并保存检查点，不能永久停在每批10份；工作流合并及预算处理的落地情况见status。缓存可复用时不重新OCR。来源、版式或输出断言变动才重新判断资格，不能以反复验收替代核心改动。
 
-工作流入口为house、senate、oge、whitehouse、replay、market、publish、ci、health、rollback。House 年报持仓重放统一使用 `replay` 的 `source=house, mode=holdings`，并保留原解析文件变化时的 `code` push 触发；不再使用独立的 house-holdings-replay 工作流。market准备价格交接或执行许可内审计；publish重新冻结来源并零行情请求地组装，最终原子移动main与market。市场审计或单独账号查询不触发正式发布；来源更新可重新评估停发条件。
+工作流入口为house、senate、oge、whitehouse、replay、market、publish、ci、health、rollback。House 年报持仓重放统一使用 `replay` 的 `source=house, mode=holdings`，并保留原解析文件变化时的 `code` push 触发。market准备价格交接或执行许可内审计；publish重新冻结来源并零行情请求地组装，最终原子移动main与market。市场审计或单独账号查询不触发正式发布；来源更新可重新评估停发条件。
 
 ## 发布与演练
 
@@ -72,11 +72,9 @@ House归档应按时间预算推进积压并保存检查点，不能永久停在
 
 恢复目标必须是已有`published/<commit>`标记、并有成功冒烟记录的发布前版。恢复提交以当前main为父提交、复制目标树，校验观察head并原子推送；不强推旧历史，不用网络失败授权回退。市场与披露的匹配引用、期望head或目标tag变化时拒绝恢复。
 
-## 限时与历史
+## 执行节奏
 
 执行节奏、停止规则及待决事项统一以[status.md](status.md)的最新决定为准。本轮按授权连续推进；普通小提交、测试或PR完成不自动结束整个交付。
-
-原35项及旧技术研究材料通过[archive/pre-v1-docs](https://github.com/hunterhigh/us-politician-trades-data/tree/archive/pre-v1-docs/docs)查阅；不再复制到当前文档。初始候选`v1/candidate-20261028`固定不动，后续修正留在开发提交与PR。原本机成果还有`archive/pre-v1`与保存分支，以及`C:/Users/admin/.codex/backups/whitehouse-pre-v1-20261028`的恢复包；官方原件只从已校验的证据引用恢复。
 
 ## Senate 自动采集失败超过3天时使用
 

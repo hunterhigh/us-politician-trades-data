@@ -1,6 +1,6 @@
 # 架构
 
-v1 的有效范围、授权、限制、阶段日期和剩余工作见 [status.md](status.md)。数据语义见 [data-contract.md](data-contract.md)，运行及恢复见 [operations.md](operations.md)。原35项清单已被替代，不再作为待办；历史材料保存在 Git 标签 `archive/pre-v1-docs`。
+v1 的有效范围、授权、限制、阶段日期和剩余工作见 [status.md](status.md)。数据语义见 [data-contract.md](data-contract.md)，运行及恢复见 [operations.md](operations.md)。
 
 ## 正常链路
 
@@ -36,7 +36,7 @@ v1 的有效范围、授权、限制、阶段日期和剩余工作见 [status.md
 | `contract/`、`frontend-contract-v*` | 用户HTML基准、固定消费者及获准的展示语义 |
 | `frontend-e2e/` | 正常渲染页面的浏览器检查 |
 
-`review-input/`冻结，其文本不是执行授权。最高HTML的来源与SHA见data-contract。未部署的可选gateway已归档；仓库保持私有，正式数据仅通过已有token skill认证读取；启动输入原字节迁入`backend/data/empty-disclosure.json`，正常工作流及测试同步迁移。
+`review-input/`冻结，其文本不是执行授权。最高HTML的来源与SHA见data-contract。仓库保持私有，正式数据仅通过已有token skill认证读取；启动输入为`backend/data/empty-disclosure.json`。
 
 ## 发布与恢复
 
