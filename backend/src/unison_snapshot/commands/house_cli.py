@@ -5,7 +5,7 @@ from hashlib import file_digest
 from pathlib import Path
 from ..builder import build
 from ..codec import digest, encode
-from ..house import HouseIndexClient, discover
+from ..house import HouseIndexClient, HouseIndexNotFound, discover
 from ..house_ptr import parse_archived_pdf, qualify_automatic
 from ..house_paper_pipeline import bridge_paper_batch
 from ..house_sync import plan_checkpoint
@@ -25,9 +25,21 @@ def configure_discover_house_index(parser):
     house.add_argument("--archive", type=Path, required=True)
     house.add_argument("--output", type=Path, required=True)
     house.add_argument("--timeout", type=float, default=30.0)
+    house.add_argument("--fallback-on-404", action="store_true")
 
 
 def execute_discover_house_index(args):
+    if args.fallback_on_404:
+        try:
+            return _discover_house_index(args)
+        except HouseIndexNotFound:
+            # Handle the expected 404 before the CLI writes a failure receipt.
+            print("当年目录未上线，继续采集上一年", flush=True)
+            args.year -= 1
+    _discover_house_index(args)
+
+
+def _discover_house_index(args):
     result = discover(args.year, args.archive, client=HouseIndexClient(args.timeout))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(encode(result))
