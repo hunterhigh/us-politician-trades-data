@@ -320,8 +320,10 @@ def execute_suggest_house_identity_batch(args):
         result = suggest_filing_identity(json.loads(path.read_bytes()), rosters)
         counts["matched" if result["status"] == "matched_automatically" else "unresolved"] += 1
         output = root / "identities" / path.relative_to(extractions)
-        if not output.is_file() or output.read_bytes() != encode(result):
-            _write_atomic(output, result)
+        encoded = encode(result)
+        if not output.is_file() or output.read_bytes() != encoded:
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_bytes(encoded)
             counts["changed"] += 1
     print(json.dumps(counts))
 
