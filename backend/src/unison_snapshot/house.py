@@ -23,6 +23,10 @@ class HouseIndexError(RuntimeError):
     pass
 
 
+class HouseIndexNotFound(HouseIndexError):
+    """The Clerk returned 404 at the requested yearly index URL."""
+
+
 class HouseDownloadError(HouseIndexError):
     """A transport result, separate from invalid or conflicting source bytes."""
     def __init__(self, message, *, transient, http_status=None):
@@ -132,6 +136,8 @@ class HouseIndexClient:
                 headers = {name.lower(): value for name, value in response.headers.items()
                            if name.lower() in {"etag", "last-modified", "content-type"}}
         except urllib.error.HTTPError as exc:
+            if exc.code == 404 and exc.geturl() == url:
+                raise HouseIndexNotFound("House index returned HTTP 404") from None
             raise HouseIndexError(f"House index returned HTTP {exc.code}") from None
         except (urllib.error.URLError, TimeoutError):
             raise HouseIndexError("House index is unavailable") from None

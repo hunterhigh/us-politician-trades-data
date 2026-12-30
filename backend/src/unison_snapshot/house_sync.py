@@ -16,6 +16,12 @@ SIGNATURE_FIELDS = ("source_id", "document_id", "filing_type", "filer_name", "st
                     "filing_year", "filed_date", "document_url", "verification_status")
 
 
+def collection_status_name(state_root: Path, year: int) -> str:
+    checkpoints = state_root / "checkpoints" / "house"
+    latest = max((int(path.stem) for path in checkpoints.glob("*.json")), default=year)
+    return "house_clerk" if year >= latest else f"house_backfill_{year}"
+
+
 def _time(value: object, field: str) -> str:
     if not isinstance(value, str):
         raise HouseIndexError(f"House PTR checkpoint requires {field}")

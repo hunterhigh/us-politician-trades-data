@@ -36,19 +36,18 @@ def _short_name(value: str) -> str:
 
 def _archive_count_matches(summary, state_status, evidence_root):
     archived = state_status.get('counts', {}).get('archived')
-    if archived == summary.get('evidence_count'):
-        return True
-    # Normal collection state is year-scoped. A complete candidate also contains
-    # the fixed archived 2025 inventory; verify both real inventories explicitly.
     year = state_status.get('filing_year')
-    if type(year) is not int or evidence_root is None:
+    # The fixed 2025 backfill projects only its own review inventory.
+    if year == 2025 or evidence_root is None:
+        return archived == summary.get('evidence_count')
+    if type(year) is not int:
         return False
     from collections import Counter
     counts = Counter()
     for path in Path(evidence_root).glob('house_clerk/documents/*/*/*.json'):
         metadata = _read_json(path, 'House archive metadata')
         selected_year = metadata.get('filing_year')
-        if (type(selected_year) is not int or selected_year not in {2025, year} or
+        if (type(selected_year) is not int or not 2025 <= selected_year <= year or
                 path.parent.parent.name != str(selected_year) or
                 path.parent.name != str(metadata.get('document_id')) or
                 path.stem != metadata.get('sha256')):
