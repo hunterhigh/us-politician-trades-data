@@ -39,10 +39,15 @@ MAX_RESPONSE_BYTES = 10 * 1024 * 1024
 MAX_CATALOG_ROWS = 25_000
 MAX_CATALOG_PAGE_SIZE = 100
 MAX_CATALOG_ATTEMPTS = 3
+MAX_CATALOG_ROUNDS = 3
 
 
 class OgeCatalogError(RuntimeError):
     """The official catalog response did not satisfy the expected contract."""
+
+
+class _CatalogChanged(OgeCatalogError):
+    """The catalog changed during an otherwise valid two-pass read."""
 
 
 class OgeHttpError(OgeCatalogError):
@@ -520,6 +525,18 @@ def discover_catalog(root: Path, config: OgeSourceConfig, *, page_size: int = MA
         raise OgeCatalogError(
             f"OGE catalog page size must be between 1 and {MAX_CATALOG_PAGE_SIZE}")
     selected = client or OgeCatalogClient()
+    for round_number in range(1, MAX_CATALOG_ROUNDS + 1):
+        try:
+            raw_pages, catalog = _read_catalog_round(selected, page_size)
+            break
+        except _CatalogChanged:
+            if round_number == MAX_CATALOG_ROUNDS:
+                raise
+    metadata = archive_catalog(root, raw_pages, catalog)
+    return {"metadata": metadata, **catalog, "observed_at": datetime.now(timezone.utc).isoformat()}
+
+
+def _read_catalog_round(selected: OgeCatalogClient, page_size: int):
     pages: list[OgeCatalogPage] = []
     raw_pages: list[tuple[int, int, bytes, dict[str, str]]] = []
     start = 0
@@ -533,6 +550,8 @@ def discover_catalog(root: Path, config: OgeSourceConfig, *, page_size: int = MA
         page = parse_catalog_page(payload, start=start, length=page_size)
         if page.records_total > MAX_CATALOG_ROWS:
             raise OgeCatalogError("OGE catalog exceeds its safety limit")
+        if pages and page.records_total != pages[0].records_total:
+            raise _CatalogChanged("OGE catalog recordsTotal changed between pages")
         pages.append(page)
         raw_pages.append((start, page_size, content, headers))
         start += page.row_count
@@ -560,15 +579,16 @@ def discover_catalog(root: Path, config: OgeSourceConfig, *, page_size: int = MA
         except (UnicodeDecodeError, json.JSONDecodeError):
             raise OgeCatalogError("OGE catalog response is invalid JSON") from None
         verification = parse_catalog_page(current, start=start, length=length)
+        if verification.records_total > MAX_CATALOG_ROWS:
+            raise OgeCatalogError("OGE catalog exceeds its safety limit")
         if verification.records_total != catalog["records_total"]:
-            raise OgeCatalogError("OGE catalog changed between pagination passes")
+            raise _CatalogChanged("OGE catalog changed between pagination passes")
         verified_pages.append(verification)
         verified_rows.update(inventory(current))
     build_catalog(verified_pages)
     if verified_rows != original_rows:
-        raise OgeCatalogError(
+        raise _CatalogChanged(
             "OGE catalog changed between pagination passes "
             f"(removed={sum((original_rows - verified_rows).values())}, "
             f"added={sum((verified_rows - original_rows).values())})")
-    metadata = archive_catalog(root, raw_pages, catalog)
-    return {"metadata": metadata, **catalog, "observed_at": datetime.now(timezone.utc).isoformat()}
+    return raw_pages, catalog
