@@ -18,7 +18,7 @@ from .house_ptr_paper_temporal import validate_paper_source_metadata
 
 @content_boundary('correction_assertion')
 def qualify_reviewed_paper(pdf_bytes, prior_pdf_bytes, metadata, prior_metadata,
-        observation, amount_header, identity, current, correction):
+        observation, amount_header, identity, current, correction, *, reread_status=None):
     guards, review = correction['assertions'], correction['source_review']
     profile = correction.get('profile')
     if profile not in {'reviewed-printed-house-ptr/v1', 'reviewed-printed-house-ptr/v2'} or correction['source'] != 'house_clerk':
@@ -57,6 +57,9 @@ def qualify_reviewed_paper(pdf_bytes, prior_pdf_bytes, metadata, prior_metadata,
     if current.get('transactions'):
         # Recompute from the bound original and saved observations; a prior
         # qualification flag never grants authority on its own.
+        # The paper bridge records secondary OCR separately from the reviewed cells.
+        if reread_status is not None:
+            expected['key_field_reread_status'] = reread_status
         replayed = qualify_reviewed_paper(pdf_bytes, prior_pdf_bytes, metadata, prior_metadata,
             observation, amount_header, identity, expected, correction)
         if current != replayed:
@@ -230,13 +233,30 @@ def qualify_reviewed_paper_paths(evidence_root, review_root, correction_path):
         raise ValueError('Reviewed paper prior official document is not unique')
     suffix = f'{year}/{document}/{sha}'
     read = lambda p: json.loads(p.read_text(encoding='utf-8'))
+    target = review_dir / 'qualifications' / (suffix + '.json')
+    current = read(target)
+    observation = read(review_dir / 'paper_observations' / (suffix + '.json'))
+    reread_status = None
+    if current.get('transactions') and 'key_field_reread_status' in current:
+        failure = review_dir / 'paper_reread_failures' / (suffix + '.json')
+        if failure.is_file():
+            receipt = read(failure)
+            if (receipt.get('schema_version') != 'house-paper-reread-failure/v1' or
+                    receipt.get('document_id') != document or receipt.get('source_sha256') != sha):
+                raise ValueError('Reviewed paper reread failure differs from source')
+            reread_status = 'unresolved'
+        else:
+            from .house_ptr_key_field_reread import plan_key_field_rereads, missing_key_field_rereads
+            cache = review_dir / 'paper_key_field_rereads' / (suffix + '.json')
+            if missing_key_field_rereads(plan_key_field_rereads(observation), read(cache) if cache.is_file() else None):
+                raise ValueError('Reviewed paper secondary readings are incomplete')
+            reread_status = 'observed'
     result = qualify_reviewed_paper((source_dir / (suffix + '.pdf')).read_bytes(),
         prior_paths[0].with_suffix('.pdf').read_bytes(), read(source_dir / (suffix + '.json')),
-        read(prior_paths[0]), read(review_dir / 'paper_observations' / (suffix + '.json')),
+        read(prior_paths[0]), observation,
         read(review_dir / 'paper_amount_headers' / (suffix + '.json')),
         read(review_dir / 'identities' / (suffix + '.json')),
-        read(review_dir / 'qualifications' / (suffix + '.json')), correction)
-    target = review_dir / 'qualifications' / (suffix + '.json')
+        current, correction, reread_status=reread_status)
     temporary = target.with_suffix('.json.tmp')
     temporary.write_bytes(canonical_json(result))
     temporary.replace(target)
