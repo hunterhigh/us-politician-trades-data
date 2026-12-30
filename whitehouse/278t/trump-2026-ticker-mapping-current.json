@@ -50,9 +50,9 @@
       "record_id": "oge-278t:dee002ed6a980788267295a2"
     }
   ],
-  "asset_master_sha256": "174a56e483748a2da896f91eaa4e0c5e38b369ff92f73edfe2500c24b8344b86",
-  "candidate_before_sha256": "b4cf537d5c96bbb4947c4319536ea772609423d5c3c80b13d9c16e2ae9b6113a",
-  "checked_at": "2026-12-30T09:13:58Z",
+  "asset_master_sha256": "afda9935f19320d1c6c0f2482e91f6dc9f17c47f02911c0ecf895d7c878d86f7",
+  "candidate_before_sha256": "973daa097080166676d6bfacf7a4701b17c9e4839dc6402d833e88a911919946",
+  "checked_at": "2026-12-30T11:07:19Z",
   "correction_count": 3,
   "correction_ids": [
     "oge-278t:6edb6800bfd420ed027f7f1c",
