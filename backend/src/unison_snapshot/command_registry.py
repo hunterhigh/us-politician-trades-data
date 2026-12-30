@@ -41,6 +41,8 @@ COMMANDS = {'senate-inbox': ('senate_inbox', 'Import manual browser downloads an
  'observe-oge-annual-scan-dates': ('observe_oge_annual_scan_dates',
                                    'Replay six annual-catalog cover date blocks, including one amendment '
                                    'letter.'),
+ 'read-whitehouse-scans': ('read_whitehouse_scans',
+                           'Read scanned White House 278-T forms into review only.'),
  'oge-annual-review': ('oge_annual_review',
                        'Publish review-only extraction audits for archived OGE annual reports.'),
  'oge-whitehouse': ('oge_whitehouse',
