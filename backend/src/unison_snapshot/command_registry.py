@@ -105,6 +105,7 @@ COMMANDS.update({'prepare-publication': ('snapshot_cli', 'prepare publication'),
  'build-oge-candidate': ('oge_cli', 'build oge candidate'),
  'discover-house-members': ('house_cli', 'discover house members'),
  'suggest-house-identity': ('house_cli', 'suggest house identity'),
+ 'suggest-house-identity-batch': ('house_cli', 'suggest house identity batch'),
  'plan-house-ptr-sync': ('house_cli', 'plan house ptr sync')})
 
 

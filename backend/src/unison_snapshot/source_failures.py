@@ -52,9 +52,12 @@ def persist(workspace,directory):
     prepared=prepare(Path(control['repo']),recovery,control['scope'],('state',))
     root=Path(prepared['trees']['state']['root'])
     name=source
-    if source=='house_clerk' and event.get('filing_year') not in (None,datetime.now(timezone.utc).year):
-        if event['filing_year']!=2025:raise ValueError('Historical failure escaped fixed 2025 House scope')
-        name='house_backfill_2025'
+    if source=='house_clerk' and event.get('filing_year') is not None:
+        from .house_sync import collection_status_name
+        year=event['filing_year']
+        if not 2025<=year<=datetime.now(timezone.utc).year:
+            raise ValueError('House failure outside supported filing years')
+        name=collection_status_name(root,year)
     target=root/'status'/(name+'.json')
     prior=json.loads(target.read_bytes()) if target.is_file() else {}
     run_url='https://github.com/'+event['repository']+'/actions/runs/'+event['run_id']

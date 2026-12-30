@@ -2,6 +2,7 @@ name: House source pipeline
 on:
   schedule:
     - cron: '17 3 * * *'
+    - cron: '47 5 * 1,2 *'
   workflow_dispatch:
     inputs:
       mode:
@@ -10,7 +11,7 @@ on:
         options: [ptr, annual, amount-policy]
         default: ptr
       filing_year:
-        description: Current filing year, or the authorized fixed 2025 PTR scope
+        description: Current or previous filing year, or the fixed 2025 PTR scope
         default: ''
       archive_budget_seconds:
         description: Time budget for draining the indexed archive queue
@@ -85,41 +86,38 @@ jobs:
         with:
           scope: house
           workspace: ${{ runner.temp }}/house-source
-      - name: Set run coordinates
+      - name: Set run coordinates and discover official House index
         id: clock
         env:
           INPUT_YEAR: ${{ inputs.filing_year }}
+          SCHEDULE: ${{ github.event.schedule }}
           INPUT_MODE: ${{ inputs.mode }}
           SAVED_ONLY: ${{ inputs.materialize_saved_paper }}
         run: |
           if [ "$INPUT_MODE" = "amount-policy" ] && [ "$SAVED_ONLY" != "true" ]; then
             echo 'Amount policy refresh requires saved observations only' >&2; exit 2
           fi
-          year="${INPUT_YEAR:-$(date -u +%Y)}"
-          case "$year" in 2025|"$(date -u +%Y)") ;; *) echo 'House v1 only permits the current year or fixed 2025 PTR scope' >&2; exit 2 ;; esac
-          if [ "$INPUT_MODE" = "amount-policy" ] && [ "$year" != "$(date -u +%Y)" ]; then
+          run_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          current="${run_at%%-*}"
+          previous=$((current - 1))
+          year="${INPUT_YEAR:-$current}"
+          if [ "$SCHEDULE" = '47 5 * 1,2 *' ]; then year="$previous"; fi
+          case "$year" in 2025|"$previous"|"$current") ;; *) echo 'Unsupported House filing year' >&2; exit 2 ;; esac
+          if [ "$INPUT_MODE" = "amount-policy" ] && [ "$year" != "$current" ]; then
             echo 'Amount policy refresh uses the complete current source projection' >&2; exit 2
+          fi
+          if [ "$SAVED_ONLY" != "true" ]; then
+            fallback=()
+            if [ "$SCHEDULE" = '17 3 * * *' ] && [ -z "$INPUT_YEAR" ] && [ ! -f "$STATE_ROOT/checkpoints/house/$year.json" ]; then
+              fallback+=(--fallback-on-404)
+            fi
+            PYTHONPATH=backend/src python -m unison_snapshot discover-house-index \
+              --year "$year" --archive "$EVIDENCE_ROOT" --output .local/discovery.json "${fallback[@]}"
+            year="$(python -c "import json; print(json.load(open('.local/discovery.json'))['metadata']['filing_year'])")"
           fi
           echo "year=$year" >> "$GITHUB_OUTPUT"
           echo "UNISON_HOUSE_FILING_YEAR=$year" >> "$GITHUB_ENV"
-          echo "run_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
-      - name: Load previous public checkpoint
-        if: inputs.materialize_saved_paper != true
-        env:
-          YEAR: ${{ steps.clock.outputs.year }}
-        run: |
-          mkdir -p .local
-          if [ -f "$STATE_ROOT/checkpoints/house/$YEAR.json" ]; then
-            cp "$STATE_ROOT/checkpoints/house/$YEAR.json" .local/previous.json
-          fi
-      - name: Discover official House index
-        if: inputs.materialize_saved_paper != true
-        env:
-          YEAR: ${{ steps.clock.outputs.year }}
-          EVIDENCE_ROOT: ${{ steps.trees.outputs.evidence_root }}
-        run: |
-          PYTHONPATH=backend/src python -m unison_snapshot discover-house-index \
-            --year "$YEAR" --archive "$EVIDENCE_ROOT" --output .local/discovery.json
+          echo "run_at=$run_at" >> "$GITHUB_OUTPUT"
       - name: Discover official House member roster
         if: inputs.materialize_saved_paper != true
         env:
@@ -136,8 +134,9 @@ jobs:
           EVIDENCE_ROOT: ${{ steps.trees.outputs.evidence_root }}
         run: |
           previous=()
-          if [ -s .local/previous.json ]; then
-            previous+=(--checkpoint .local/previous.json)
+          checkpoint="$STATE_ROOT/checkpoints/house/$UNISON_HOUSE_FILING_YEAR.json"
+          if [ -s "$checkpoint" ]; then
+            previous+=(--checkpoint "$checkpoint")
           fi
           PYTHONPATH=backend/src python -m unison_snapshot plan-house-ptr-sync \
             --discovery .local/discovery.json --archive "$EVIDENCE_ROOT" \
@@ -158,12 +157,13 @@ jobs:
           workspace: ${{ runner.temp }}/house-source
           roles: evidence
           message: House originals ${{ github.run_id }}
-      - name: Build public run status
+      - name: Save archive checkpoint and collection state
         if: inputs.materialize_saved_paper != true
         run: |
           python - <<'PY'
-          import json
+          import json, os, shutil
           from pathlib import Path
+          from unison_snapshot.house_sync import collection_status_name
           checkpoint = json.loads(Path('.local/checkpoint.json').read_text(encoding='utf-8'))
           status = {
               'schema_version': 'house-source-run/v1',
@@ -176,23 +176,18 @@ jobs:
               'anomaly_count': len(checkpoint['anomalies']),
               'status': 'attention' if checkpoint['anomalies'] else 'ok',
           }
-          Path('.local/last-run.json').write_text(
-              json.dumps(status, ensure_ascii=False, sort_keys=True, separators=(',', ':')),
-              encoding='utf-8')
+          root = Path(os.environ['STATE_ROOT'])
+          year = checkpoint['filing_year']
+          name = collection_status_name(root, year)
+          (root / 'checkpoints/house').mkdir(parents=True, exist_ok=True)
+          (root / 'status').mkdir(exist_ok=True)
+          shutil.copyfile('.local/checkpoint.json', root / f'checkpoints/house/{year}.json')
+          target = root / f'status/{name}.json'
+          target.write_text(json.dumps(status, ensure_ascii=False, sort_keys=True, separators=(',', ':')),
+                            encoding='utf-8')
+          if name == 'house_clerk':
+              shutil.copyfile(target, root / 'status/last-run.json')
           PY
-      - name: Save archive checkpoint and collection state
-        if: inputs.materialize_saved_paper != true
-        env:
-          YEAR: ${{ steps.clock.outputs.year }}
-        run: |
-          mkdir -p "$STATE_ROOT/checkpoints/house" "$STATE_ROOT/status"
-          cp .local/checkpoint.json "$STATE_ROOT/checkpoints/house/$YEAR.json"
-          if [ "$YEAR" = "$(date -u +%Y)" ]; then
-            cp .local/last-run.json "$STATE_ROOT/status/house_clerk.json"
-            cp .local/last-run.json "$STATE_ROOT/status/last-run.json"
-          else
-            cp .local/last-run.json "$STATE_ROOT/status/house_backfill_$YEAR.json"
-          fi
       - name: Persist collection state after evidence
         if: inputs.materialize_saved_paper != true
         uses: ./.github/actions/publish-data
@@ -201,14 +196,14 @@ jobs:
           roles: state
           message: House collection ${{ github.run_id }}
       - name: Consume the fixed 2025 archived PTR inventory
-        if: inputs.filing_year == '2025'
+        if: steps.clock.outputs.year == '2025'
         env:
           PARSER_COMMIT: ${{ github.sha }}
           PYTHONPATH: backend/src
         run: python -m unison_snapshot house-review backfill --year 2025 --batch-size 25
       - name: Select unprocessed evidence
         id: selection
-        if: inputs.filing_year != '2025'
+        if: steps.clock.outputs.year != '2025'
         env:
           EVIDENCE_ROOT: ${{ steps.trees.outputs.evidence_root }}
           REVIEW_ROOT: ${{ steps.trees.outputs.review_root }}
@@ -231,7 +226,7 @@ jobs:
           }
           python -m unison_snapshot house-review select
       - name: Detect pages requiring OCR in this batch
-        if: inputs.materialize_saved_paper != true && inputs.filing_year != '2025'
+        if: inputs.materialize_saved_paper != true && steps.clock.outputs.year != '2025'
         id: ocr
         env:
           EVIDENCE_ROOT: ${{ steps.trees.outputs.evidence_root }}
@@ -239,7 +234,7 @@ jobs:
         run: |
           python -m unison_snapshot house-review ocr
       - name: Parse and prepare machine extraction artifacts
-        if: inputs.materialize_saved_paper != true && inputs.filing_year != '2025'
+        if: inputs.materialize_saved_paper != true && steps.clock.outputs.year != '2025'
         env:
           EVIDENCE_ROOT: ${{ steps.trees.outputs.evidence_root }}
           REVIEW_ROOT: ${{ steps.trees.outputs.review_root }}
@@ -301,30 +296,23 @@ jobs:
           done < .local/parse-batch.txt
           printf 'Parsed %s archived PTRs; %s require parser attention.\n' "$parsed" "$failed" >> "$GITHUB_STEP_SUMMARY"
       - name: Persist parsed House review before full qualification
-        if: inputs.materialize_saved_paper != true && inputs.filing_year != '2025'
+        if: inputs.materialize_saved_paper != true && steps.clock.outputs.year != '2025'
         uses: ./.github/actions/publish-data
         with:
           workspace: ${{ runner.temp }}/house-source
           roles: review
           message: House Persist bounded parse progress ${{ github.run_id }}
       - name: Refresh deterministic House identities
-        if: inputs.materialize_saved_paper != true && inputs.filing_year != '2025'
+        if: inputs.materialize_saved_paper != true && steps.clock.outputs.year != '2025'
         env:
           EVIDENCE_ROOT: ${{ steps.trees.outputs.evidence_root }}
           REVIEW_ROOT: ${{ steps.trees.outputs.review_root }}
         run: |
-          roster="$(find "$EVIDENCE_ROOT/house_clerk/members" -name '*.roster.json' -type f | sort | tail -n 1)"
-          test -n "$roster" && test -f "$roster"
-          find "$REVIEW_ROOT/house_clerk/extractions/$UNISON_HOUSE_FILING_YEAR" -name '*.json' -type f -print0 | sort -z | \
-          while IFS= read -r -d '' extraction; do
-            relative="${extraction#"$REVIEW_ROOT/house_clerk/extractions/"}"
-            identity="$REVIEW_ROOT/house_clerk/identities/$relative"
-            mkdir -p "$(dirname "$identity")"
-            PYTHONPATH=backend/src python -m unison_snapshot suggest-house-identity \
-              --extraction "$extraction" --members "$roster" --output "$identity"
-          done
+          PYTHONPATH=backend/src python -m unison_snapshot suggest-house-identity-batch \
+            --review-root "$REVIEW_ROOT" --evidence-root "$EVIDENCE_ROOT" \
+            --year "$UNISON_HOUSE_FILING_YEAR"
       - name: Build automatic qualification artifacts
-        if: inputs.filing_year != '2025' && (inputs.materialize_saved_paper != true || inputs.mode == 'amount-policy')
+        if: steps.clock.outputs.year != '2025' && (inputs.materialize_saved_paper != true || inputs.mode == 'amount-policy')
         env:
           REVIEW_ROOT: ${{ steps.trees.outputs.review_root }}
           HOUSE_CACHE_READY: ${{ steps.selection.outputs.cache_ready }}
@@ -335,7 +323,7 @@ jobs:
             --year "$UNISON_HOUSE_FILING_YEAR" --mode "${INPUT_MODE:-ptr}" \
             --cache-ready "${HOUSE_CACHE_READY:-false}"
       - name: Bridge bounded House paper observations into qualification
-        if: inputs.filing_year != '2025' && inputs.mode != 'amount-policy'
+        if: steps.clock.outputs.year != '2025' && inputs.mode != 'amount-policy'
         env:
           EVIDENCE_ROOT: ${{ steps.trees.outputs.evidence_root }}
           REVIEW_ROOT: ${{ steps.trees.outputs.review_root }}
@@ -356,14 +344,14 @@ jobs:
             | tee .local/house-paper-bridge.json
           echo "House paper bridge: $(cat .local/house-paper-bridge.json)" >> "$GITHUB_STEP_SUMMARY"
       - name: Persist bounded House paper review during cache catchup
-        if: inputs.filing_year != '2025' && inputs.materialize_saved_paper != true && steps.selection.outputs.cache_ready == 'false'
+        if: steps.clock.outputs.year != '2025' && inputs.materialize_saved_paper != true && steps.selection.outputs.cache_ready == 'false'
         uses: ./.github/actions/publish-data
         with:
           workspace: ${{ runner.temp }}/house-source
           roles: review
           message: House Persist bounded paper review ${{ github.run_id }}
       - name: Qualify registered House paper corrections
-        if: inputs.materialize_saved_paper != true && inputs.filing_year != '2025' && steps.selection.outputs.cache_ready == 'true'
+        if: inputs.materialize_saved_paper != true && steps.clock.outputs.year != '2025' && steps.selection.outputs.cache_ready == 'true'
         env:
           CORRECTION_DIR: backend/data/corrections/house_clerk
         run: |
@@ -373,7 +361,7 @@ jobs:
               --correction "$correction"
           done
       - name: Build qualification queue status
-        if: inputs.filing_year != '2025' && (inputs.materialize_saved_paper == true || steps.selection.outputs.cache_ready == 'true')
+        if: steps.clock.outputs.year != '2025' && (inputs.materialize_saved_paper == true || steps.selection.outputs.cache_ready == 'true')
         env:
           EVIDENCE_ROOT: ${{ steps.trees.outputs.evidence_root }}
           REVIEW_ROOT: ${{ steps.trees.outputs.review_root }}
@@ -381,7 +369,7 @@ jobs:
         run: |
           python -m unison_snapshot house-review status
       - name: Persist qualified House review before candidate assembly
-        if: inputs.filing_year != '2025' && (inputs.mode == 'amount-policy' || (inputs.materialize_saved_paper != true && steps.selection.outputs.cache_ready == 'true'))
+        if: steps.clock.outputs.year != '2025' && (inputs.mode == 'amount-policy' || (inputs.materialize_saved_paper != true && steps.selection.outputs.cache_ready == 'true'))
         uses: ./.github/actions/publish-data
         with:
           workspace: ${{ runner.temp }}/house-source
@@ -395,7 +383,7 @@ jobs:
             --input "$REVIEW_ROOT/candidates/disclosure-current.json" \
             --output .local/saved-policy-readiness.json
       - name: Build and validate frontend candidate
-        if: inputs.filing_year != '2025' && (inputs.materialize_saved_paper == true || steps.selection.outputs.cache_ready == 'true')
+        if: steps.clock.outputs.year != '2025' && (inputs.materialize_saved_paper == true || steps.selection.outputs.cache_ready == 'true')
         id: candidate
         env:
           REVIEW_ROOT: ${{ steps.trees.outputs.review_root }}
@@ -436,7 +424,7 @@ jobs:
             --base backend/data/empty-disclosure.json --builder-commit "${{ github.sha }}" \
             --html-output "$RUNNER_TEMP/disclosure-current.html"
       - name: Report remaining parser work
-        if: inputs.filing_year != '2025' && inputs.materialize_saved_paper != true && steps.selection.outputs.cache_ready == 'false'
+        if: steps.clock.outputs.year != '2025' && inputs.materialize_saved_paper != true && steps.selection.outputs.cache_ready == 'false'
         env:
           REMAINING: ${{ steps.selection.outputs.remaining_after_batch }}
         run: |
@@ -485,11 +473,10 @@ jobs:
           DISCOVERY="$discovery" python - <<'PY'
           import json, os
           from pathlib import Path
-          from unison_snapshot.house_members import suggest_identity
+          from unison_snapshot.house_members import load_rosters, suggest_identity
           discovery = json.loads(Path(os.environ['DISCOVERY']).read_text(encoding='utf-8'))
           root = Path(os.environ['EVIDENCE_ROOT'])
-          roster_path = sorted((root / 'house_clerk' / 'members').glob('*.roster.json'))[-1]
-          roster = json.loads(roster_path.read_text(encoding='utf-8'))
+          roster = load_rosters(root)[-1]
           annual = [row for row in discovery['filings'] if row['filing_type'] == 'O'
                     and suggest_identity({'source': row}, roster).get('status') == 'matched_automatically']
           pending = [row for row in annual if not any(
@@ -528,8 +515,6 @@ jobs:
           BATCH_SIZE: ${{ inputs.batch_size }}
           PARSER_COMMIT: ${{ github.sha }}
         run: |
-          roster="$(find "$EVIDENCE_ROOT/house_clerk/members" -name '*.roster.json' -type f | sort | tail -n 1)"
-          test -n "$roster" && test -f "$roster"
           python -m unison_snapshot house-review select-holdings
           while IFS= read -r metadata; do
             [ -n "$metadata" ] || continue
@@ -550,7 +535,7 @@ jobs:
                 --archive "$EVIDENCE_ROOT" --metadata "$metadata" --output "$extraction" 2>&1)"; then
               rm -f "$failure"
               PYTHONPATH=backend/src python -m unison_snapshot suggest-house-identity \
-                --extraction "$extraction" --members "$roster" --output "$identity"
+                --extraction "$extraction" --evidence-root "$EVIDENCE_ROOT" --output "$identity"
               PYTHONPATH=backend/src python -m unison_snapshot qualify-house-holding-report \
                 --extraction "$extraction" --identity "$identity" --output "$qualification"
             else
