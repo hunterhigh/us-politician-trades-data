@@ -89,3 +89,7 @@ House归档应按时间预算推进积压并保存检查点，不能永久停在
 上传提交自动通知 code 分支的受控 Senate 工作流；原件标注 `acquisition: manual_browser` 并保存到 evidence，再复用现有解析、资格判定、候选、组装及正式发布流程。报告编号已完成手动导入时跳过；逐文件失败只影响该文件。人工截止按导入前截止与本批原件最晚filed_at取较晚值，现有PTR与年报持仓继续保留。
 
 每次导入在提醒 Issue 中回复报告数、合格交易数（按报告计数，不代表净新增）、重复报告和无法识别文件及原因。原件已归档后自动清空 inbox/，仅保留 `.gitkeep`；全部文件成功或已跳过重复时关闭 Issue。无法识别的原件也保存在 evidence，Issue 保持打开；按反馈修正文件后重新上传。工作流本身失败时保留 inbox/，维护者可在 Actions 网页重跑。自动采集仍超过3天未成功时，按条件复用同一提醒Issue。
+
+## 扫描版 278-T
+
+白宫流程的 `scans` 任务用固定规则读取扫描版表格，结果写入 review 的 `whitehouse/scan_forms/`，汇总在 `whitehouse/scan-forms-current.json`。只作核对，不发布。每份原件每个读取器版本只读一次；单次默认最多 400 页，其余下次继续。编号不连续的报告标为 `numbering_complete=false`。改读取规则必须提升 `READER_VERSION`。

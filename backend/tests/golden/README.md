@@ -22,3 +22,5 @@ python -m unittest discover -s backend/tests/golden -p test_golden.py
 ```sh
 python backend/tests/golden/run.py --regenerate
 ```
+
+`whitehouse_278t/most-qualified` 的 `scanned_form` 是扫描表格读取器（`scan_278t_form.py`）对同一原件的结果，只写入 review，不参与资格判定。

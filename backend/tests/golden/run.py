@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from copy import deepcopy
 import hashlib
 import json
@@ -78,6 +79,24 @@ def oge(case, evidence, review, metadata):
     return extraction, qualified
 
 
+SCANNED_FORM_CASE = 'whitehouse_278t/most-qualified'
+
+
+def scanned_form(evidence, metadata, base):
+    """The independent scan reader on the same original; fit scores are left out as they only rank answers."""
+    from unison_snapshot.commands.read_whitehouse_scans import _latest_date
+    from unison_snapshot.scan_278t_form import is_scanned, read_scanned_form
+    from unison_snapshot.whitehouse_disclosures import read_archived_pdf
+    words = Counter(word for row in base['transactions'] for word in (row.get('asset_name') or '').upper().split())
+    pdf = read_archived_pdf(evidence, metadata)
+    assert is_scanned(pdf)
+    report = read_scanned_form(pdf, latest_date=_latest_date(metadata), trusted_words=words)
+    fields = ('page_number', 'row_number', 'asset_name', 'transaction_type', 'transaction_date',
+              'amount_low', 'amount_high', 'late_notification', 'reasons')
+    return {**{key: report[key] for key in ('reader_version', 'row_count', 'numbering_complete')},
+            'rows': [{key: row[key] for key in fields} for row in report['rows']]}
+
+
 def whitehouse(case, evidence, review, metadata):
     from unison_snapshot.commands.whitehouse_extract import extract_batch
     from unison_snapshot.oge_278e_public import parser_version_for_source as annual_version
@@ -96,6 +115,8 @@ def whitehouse(case, evidence, review, metadata):
         qualified = audit_whitehouse_278t([extraction], context['coverage'],
             existing_oge_candidate=context['base'], directory_index=context['directory'],
             annual_identity_people=context['annual_people'])
+        if case['key'] == SCANNED_FORM_CASE:
+            qualified = {**qualified, 'scanned_form': scanned_form(evidence, metadata, context['base'])}
     else:
         from unison_snapshot.whitehouse_annual_review import build_annual_review
         coverage = deepcopy(context['coverage'])

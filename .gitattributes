@@ -7,3 +7,5 @@
 review-input/** -text
 backend/data/source_observations/** -text
 inbox/** -text
+
+*.ttf binary

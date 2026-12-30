@@ -7,7 +7,7 @@ on:
       mode:
         description: Complete source chain, public collection, archived candidate rebuild, or annual review
         type: choice
-        options: [all, collect, rebuild, annual]
+        options: [all, collect, scans, rebuild, annual]
         default: all
       pdf_batch_size:
         description: Maximum new public PDFs, 1-50
@@ -365,8 +365,53 @@ jobs:
       - name: Reconcile explicit integrity failures
         if: always()
         uses: ./.github/actions/report-integrity
-  rebuild:
+  scans:
     needs: public
+    if: always() && (inputs.mode == '' || inputs.mode == 'all' || inputs.mode == 'scans')
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OGE_COLLECTION_ENABLED: ${{ vars.OGE_COLLECTION_ENABLED }}
+      OGE_TERMS_ACKNOWLEDGED: ${{ vars.OGE_TERMS_ACKNOWLEDGED }}
+    container: *source_runtime
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 1
+      - name: Activate fixed source runtime
+        uses: ./.github/actions/setup-source
+        with:
+          integrity_scope: oge
+      - name: Prepare controlled scanned originals
+        id: trees
+        uses: ./.github/actions/data-trees
+        with:
+          scope: whitehouse
+          roles: evidence review
+          workspace: ${{ runner.temp }}/whitehouse-scans
+      - name: Read scanned forms into review only
+        env:
+          EVIDENCE_ROOT: ${{ steps.trees.outputs.evidence_root }}
+          REVIEW_ROOT: ${{ steps.trees.outputs.review_root }}
+        run: |
+          python -m unison_snapshot read-whitehouse-scans \
+            --evidence-root "$EVIDENCE_ROOT" --review-root "$REVIEW_ROOT"
+      - name: Publish scanned-form observations
+        uses: ./.github/actions/publish-data
+        with:
+          workspace: ${{ runner.temp }}/whitehouse-scans
+          roles: review
+          message: White House Publish scanned-form observations ${{ github.run_id }}
+
+      - name: Reconcile explicit integrity failures
+        if: always()
+        uses: ./.github/actions/report-integrity
+  rebuild:
+    needs: scans
     if: always() && (inputs.mode == '' || inputs.mode == 'all' || inputs.mode == 'rebuild')
     environment: production
     runs-on: ubuntu-latest
