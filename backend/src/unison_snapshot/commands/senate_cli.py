@@ -2,11 +2,10 @@
 import sys
 from datetime import datetime, timezone
 import json
-import os
 from pathlib import Path
 from ..builder import build
 from ..codec import digest, encode
-from ..congress_members import CongressMemberClient, CongressMemberError, DEFAULT_CONGRESS, discover_congress_senate_members
+from ..senate_terms import discover_terms
 from ..legacy import load
 from ..senate import SenateEfdError, SenateHttpError, SenateTransportError, collection_gate_status, discover_ptrs, source_config_from_environment
 from ..senate_members import SenateMemberClient, discover_members as discover_senate_members
@@ -72,40 +71,20 @@ def configure_discover_senate_members(parser):
     senate_roster_live = parser
     senate_roster_live.add_argument("--archive", type=Path, required=True)
     senate_roster_live.add_argument("--output", type=Path, required=True)
+    senate_roster_live.add_argument("--state-root", type=Path)
     senate_roster_live.add_argument("--timeout", type=float, default=30.0)
 
 
 def execute_discover_senate_members(args):
     result = discover_senate_members(
         args.archive, client=SenateMemberClient(args.timeout))
+    if args.state_root:
+        state = args.state_root / "status/senate_efd.json"
+        prior = json.loads(state.read_bytes()) if state.exists() else {}
+        result["senate_terms"] = discover_terms(args.archive, result, prior.get("senate_terms", {}))
     _write_atomic(args.output, result)
     print(json.dumps({"members": len(result["members"]),
                       "sha256": result["metadata"]["sha256"],
-                      "output": str(args.output.resolve())}))
-
-
-def configure_discover_congress_senate_members(parser):
-    congress_roster_live = parser
-    congress_roster_live.add_argument("--archive", type=Path, required=True)
-    congress_roster_live.add_argument("--output", type=Path, required=True)
-    congress_roster_live.add_argument("--congress", type=int, default=DEFAULT_CONGRESS)
-    congress_roster_live.add_argument("--api-key-env", default="CONGRESS_GOV_API_KEY")
-    congress_roster_live.add_argument("--timeout", type=float, default=30.0)
-
-
-def execute_discover_congress_senate_members(args):
-    api_key = os.environ.get(args.api_key_env)
-    if not api_key:
-        raise CongressMemberError(
-            f"Congress.gov API key environment variable {args.api_key_env} is required")
-    result = discover_congress_senate_members(
-        args.archive, api_key, congress=args.congress,
-        client=CongressMemberClient(api_key, args.timeout))
-    _write_atomic(args.output, result)
-    print(json.dumps({"members": len(result["members"]),
-                      "congress": result["metadata"]["congress"],
-                      "sha256": result["metadata"]["sha256"],
-                      "credential_mode": "configured",
                       "output": str(args.output.resolve())}))
 
 
@@ -191,16 +170,16 @@ def configure_match_senate_catalog(parser):
     senate_identities = parser
     senate_identities.add_argument("--discovery", type=Path, required=True)
     senate_identities.add_argument("--roster", type=Path, required=True)
-    senate_identities.add_argument("--congress-roster", type=Path)
+    senate_identities.add_argument("--historical-roster", type=Path)
     senate_identities.add_argument("--output", type=Path, required=True)
 
 
 def execute_match_senate_catalog(args):
     discovery = json.loads(args.discovery.read_text(encoding="utf-8"))
     roster = json.loads(args.roster.read_text(encoding="utf-8"))
-    congress_roster = (json.loads(args.congress_roster.read_text(encoding="utf-8"))
-                       if args.congress_roster else None)
-    result = build_catalog_identities(discovery, roster, congress_roster)
+    historical_roster = (json.loads(args.historical_roster.read_text(encoding="utf-8"))
+                         if args.historical_roster else None)
+    result = build_catalog_identities(discovery, roster, historical_roster)
     _write_atomic(args.output, result)
     print(json.dumps({"reports": result["report_count"],
                       "identity_counts": result["identity_counts"],
@@ -351,7 +330,6 @@ def execute_activate_senate_amendment_supplement(args):
 COMMANDS = {
     'build-senate-candidate': (configure_build_senate_candidate, execute_build_senate_candidate),
     'discover-senate-members': (configure_discover_senate_members, execute_discover_senate_members),
-    'discover-congress-senate-members': (configure_discover_congress_senate_members, execute_discover_congress_senate_members),
     'senate-efd-gate': (configure_senate_efd_gate, execute_senate_efd_gate),
     'discover-senate-efd': (configure_discover_senate_efd, execute_discover_senate_efd),
     'match-senate-catalog': (configure_match_senate_catalog, execute_match_senate_catalog),

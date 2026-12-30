@@ -5,7 +5,6 @@ import json
 from ..alpaca_market import AlpacaMarketError
 from ..house import HouseIndexError
 from ..disclosure_candidate import DisclosureCandidateError
-from ..congress_members import CongressMemberError
 from ..senate import SenateEfdError, SenateHttpError
 from ..senate_members import SenateRosterError
 from ..senate_identity import SenateIdentityError
@@ -24,7 +23,7 @@ def invoke(command, configure, execute):
         execute(args)
     except (ValueError, RuntimeError, HouseIndexError, DisclosureCandidateError, AlpacaMarketError,
             SenateEfdError, SenateRosterError, SenateIdentityError, SenateHistoryError,
-            CongressMemberError, OgeCatalogError, ReleaseReadinessError,
+            OgeCatalogError, ReleaseReadinessError,
             KeyError, OSError,
             json.JSONDecodeError) as exc:
         from ..source_failures import record as record_source_failure
