@@ -4,7 +4,7 @@
 
 ## 入口与环境
 
-仓库保持私有，正式生产数据仅通过已有带token的skill访问；匿名404是预期结果。[main manifest（维护者登录查看）](https://github.com/hunterhigh/us-politician-trades-data/blob/main/manifest.json)。[独立健康状态](https://github.com/hunterhigh/us-politician-trades-data/blob/health/status/production_health.json)保存采集、候选、发布与冒烟结果。凭据最小权限、监控环境变量及旧客户端弃用说明见`client/README.md`。
+仓库目前公开，正式生产数据仅通过已有带token的skill访问；匿名能否读取不作为健康判断。[main manifest（维护者登录查看）](https://github.com/hunterhigh/us-politician-trades-data/blob/main/manifest.json)。[独立健康状态](https://github.com/hunterhigh/us-politician-trades-data/blob/health/status/production_health.json)保存采集、候选、发布与冒烟结果。凭据最小权限、监控环境变量及旧客户端弃用说明见`client/README.md`。
 
 House原件解析和资格判定在来源处理阶段执行；候选构建、处理状态及正式发布复用已保存的资格产物，移除常规报告的逐份重复重算。修订关联仍使用现有修订流程。
 
@@ -33,7 +33,7 @@ Secrets只放在GitHub `production` environment：`ALPACA_API_KEY_ID`、`ALPACA_
 
 OGE采集必须同时满足`OGE_COLLECTION_ENABLED`及`OGE_TERMS_ACKNOWLEDGED`；Senate默认自动采集，使用既有采集及条款授权门禁；自动采集失败超过3天时使用人工下载、自动导入。变量必须在作业取得production环境后判断。行情还需`MARKET_DISTRIBUTION_AUTHORIZED`及对应供应商分发授权。Form 201需申请的原件仅记`request_required`，不自动申请。
 
-不新增付费资源、供应商或受限来源。现有私有GitHub部署、House公开采集和官方归档已获授权；2025 House PTR回填已从code启动，只处理固定2025年PTR，不扩年报或其他年份。production 环境按受控工作流的 `code` 分支边界运行。来源门禁遵循[数据契约](data-contract.md)：Senate单独受阻可限期保旧发布。Senate以自动采集为主；自动采集失败超过3天时使用人工下载、自动导入。
+不新增付费资源、供应商或受限来源。现有GitHub部署、House公开采集和官方归档已获授权；2025 House PTR回填已从code启动，只处理固定2025年PTR，不扩年报或其他年份。production 环境按受控工作流的 `code` 分支边界运行。来源门禁遵循[数据契约](data-contract.md)：Senate单独受阻可限期保旧发布。Senate以自动采集为主；自动采集失败超过3天时使用人工下载、自动导入。
 
 ## 运行规则
 
