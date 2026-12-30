@@ -1506,9 +1506,6 @@ def resolve_automatic_revisions(inputs: list[tuple[dict, dict]], current_transac
             reason = 'revision_related_row_uses_ocr'
         elif any(len(source_versions[r['document_id']]) != 1 for r in entries):
             reason = 'revision_source_version_ambiguous'
-        elif len({tuple(r['qualification']['identity'].get(field) for field in
-                ('official_name', 'state', 'party', 'state_district')) for r in entries}) != 1:
-            reason = 'official_transaction_id_source_identity_context_conflict'
         elif len(originals) != 1:
             reason = 'official_transaction_id_predecessor_not_unique' if originals else 'official_transaction_id_predecessor_missing'
         elif any(r['document_id'] in blocked_documents for r in entries):

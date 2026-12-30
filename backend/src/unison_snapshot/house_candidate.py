@@ -6,6 +6,7 @@ from pathlib import Path
 import json
 
 from .house import HouseIndexError
+from .house_members import load_rosters
 from .house_ptr import OWNER_CODES, QUALIFICATION_SCHEMA
 from .house_ptr_paper_temporal import PARSER_VERSION as PAPER_PARSER_VERSION
 from .house_holdings import QUALIFICATION_SCHEMA as HOLDING_QUALIFICATION_SCHEMA
@@ -171,6 +172,13 @@ def _build_house_candidate(review_root: Path, state_status: dict, base: dict, *,
     transactions: list[dict] = []
     holdings: list[dict] = []
     identities: dict[str, dict] = {}
+    rosters = load_rosters(evidence_root, required=False) if evidence_root is not None else []
+    latest_members = {member["person_id"]: member for roster in rosters for member in roster["members"]}
+
+    def person_fields(identity):
+        member = latest_members.get(identity["person_id"], identity)
+        return {field: member.get(field) for field in PERSON_FIELDS}
+
     seen_transaction_ids: set[str] = set()
     quarantined_count = 0
     paper_pending_count = 0
@@ -226,7 +234,7 @@ def _build_house_candidate(review_root: Path, state_status: dict, base: dict, *,
         if rows:
             if not isinstance(person_id, str):
                 raise HouseIndexError("Qualified House rows require a stable identity")
-            stable_identity = {field: identity.get(field) for field in PERSON_FIELDS}
+            stable_identity = person_fields(identity)
             if person_id in identities and identities[person_id] != stable_identity:
                 raise HouseIndexError("House identity changed across qualification artifacts")
             identities[person_id] = stable_identity
@@ -283,7 +291,7 @@ def _build_house_candidate(review_root: Path, state_status: dict, base: dict, *,
             person_id = identity.get("person_id")
             if not isinstance(person_id, str):
                 continue
-            stable_identity = {field: identity.get(field) for field in PERSON_FIELDS}
+            stable_identity = person_fields(identity)
             if person_id in holding_identities and holding_identities[person_id] != stable_identity:
                 raise HouseIndexError("House holding identity changed across qualification artifacts")
             holding_identities[person_id] = stable_identity
@@ -327,7 +335,7 @@ def _build_house_candidate(review_root: Path, state_status: dict, base: dict, *,
             identity = next((identity for identity in revision_resolution["identities"].values()
                              if identity.get("person_id") == row["person_id"]), None)
             if identity:
-                identities[row["person_id"]] = {field: identity.get(field) for field in PERSON_FIELDS}
+                identities[row["person_id"]] = person_fields(identity)
     if len(state_status.get("counts", {})) == 0 or state_status.get("status") != "ok":
         raise HouseIndexError("House source state is not healthy enough to build a candidate")
     if not _archive_count_matches(summary, state_status, evidence_root):
@@ -440,7 +448,9 @@ def _build_house_candidate(review_root: Path, state_status: dict, base: dict, *,
         if person not in people:
             report = next((r for r in annual_audit["reports"] if r["person_id"] == person and
                            not r["report_blocking_reasons"]),None)
-            if report is not None:
+            if person in latest_members:
+                people[person] = _person(latest_members[person])
+            elif report is not None:
                 people[person] = _person(report["identity"])
             elif person in prior_people:
                 people[person] = deepcopy(prior_people[person])

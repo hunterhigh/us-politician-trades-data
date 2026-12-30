@@ -84,7 +84,7 @@ def project(review, evidence, state, prior, year):
 def consume(workspace, *, year, batch_size=25, budget_seconds=2700, clock=time.monotonic):
     from .commands.data_trees import read_control, publish
     from .house_ptr import parse_archived_pdf, qualify_automatic, PARSER_RETRY_VERSION, DETERMINISTIC_IDENTITY_BASES
-    from .house_members import suggest_identity
+    from .house_members import load_rosters, suggest_filing_identity
     control=read_control(workspace)
     if control['scope']!='house' or year!=2025 or not 1<=batch_size<=25 or not 1<=budget_seconds<=2700:
         raise HouseIndexError('Fixed House PTR archive selection is invalid')
@@ -95,9 +95,7 @@ def consume(workspace, *, year, batch_size=25, budget_seconds=2700, clock=time.m
     paths=sorted(evidence.glob(f'house_clerk/documents/{year}/*/*.json'))
     if {p.parent.name for p in paths}!=set(checkpoint['documents']) or len(paths)!=len(checkpoint['documents']):
         raise HouseIndexError('House archived reports differ from the fixed index')
-    rosters=sorted(evidence.glob('house_clerk/members/*.roster.json'))
-    if not rosters:raise HouseIndexError('House official member roster is missing')
-    roster=json.loads(rosters[-1].read_bytes())
+    rosters=load_rosters(evidence)
     receipt_path=review/f'status/house_backfill_{year}.json'
     receipt=json.loads(receipt_path.read_bytes()) if receipt_path.is_file() else {}
     records={r['document_id']:r for r in receipt.get('reports',[])}
@@ -133,7 +131,7 @@ def consume(workspace, *, year, batch_size=25, budget_seconds=2700, clock=time.m
              'person_id':None,'reasons':[]}
         try:
             extraction=parse_archived_pdf(evidence,metadata_path)
-            identity=suggest_identity(extraction,roster)
+            identity=suggest_filing_identity(extraction,rosters)
             if identity.get('match_basis') not in DETERMINISTIC_IDENTITY_BASES:
                 from .house_member_profiles import suggest_historical_identity
                 identity = suggest_historical_identity(extraction, evidence) or identity
