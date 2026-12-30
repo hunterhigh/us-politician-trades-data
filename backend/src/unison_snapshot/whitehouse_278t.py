@@ -68,13 +68,15 @@ def _saved_source_path(value: str, *, evidence: bool = False) -> Path:
     if not target.is_relative_to(root):
         raise OgeCatalogError("White House saved source escapes controlled root")
     return target
+SELECTOR_VERSION = "whitehouse-278t-source-selection/v2"
+RULED_PARSER_VERSION = "whitehouse-278t-hybrid-geometry/v7"
 REVIEWED_COVER_PARSER_VERSION = "whitehouse-278t-hybrid-geometry/v3"
 REVIEWED_LISTING_PARSER_VERSION = "whitehouse-278t-hybrid-geometry/v4"
 LEGACY_PARSER_VERSIONS = ("whitehouse-278t-pdf/v1",)
 HISTORICAL_PARSER_VERSIONS = (
     PARSER_VERSION, REVIEWED_COVER_PARSER_VERSION, REVIEWED_LISTING_PARSER_VERSION,
     *LEGACY_PARSER_VERSIONS, GENERIC_PARSER_VERSION, SAVED_OCR_PARSER_VERSION, DUAL_AXIS_PARSER_VERSION)
-SUPPORTED_PARSER_VERSIONS = (*HISTORICAL_PARSER_VERSIONS, *sorted(NATIVE_VISIBLE_PARSER_VERSIONS))
+SUPPORTED_PARSER_VERSIONS = (*HISTORICAL_PARSER_VERSIONS, RULED_PARSER_VERSION, *sorted(NATIVE_VISIBLE_PARSER_VERSIONS))
 MAX_INLINE_OCR_PAGES = 100
 MAX_CHECKPOINT_OCR_PAGES = 200
 OCR_CHECKPOINT_SCHEMA = "whitehouse-278t-ocr-checkpoint/v1"
@@ -1519,6 +1521,12 @@ def plan_whitehouse_278t_source(pdf_path: Path, *, source_url: str, source_sha25
             'partition_plan':opacity}
     from .native_bichrome_partition import plan_native_bichrome_partition
     contrast = plan_native_bichrome_partition(Path(pdf_path), expected_sha256=source_sha256)
+    # A receipt stamp on the cover is not a text layer for the trading pages.
+    if not generic and contrast['activated'] and contrast['inventory_complete']:
+        modes = {mode for page in contrast['pages'][1:] for mode in page['render_mode_counts']}
+        if modes == {'3'}:
+            return {'parser_version': RULED_PARSER_VERSION, 'selector_version': SELECTOR_VERSION,
+                    'partition_plan': contrast}
     if contrast.get('activated') is not False:
         return {'parser_version':NATIVE_BICHROME_GENERIC_VERSION if generic else NATIVE_BICHROME_DEFAULT_VERSION,
             'partition_plan':contrast}

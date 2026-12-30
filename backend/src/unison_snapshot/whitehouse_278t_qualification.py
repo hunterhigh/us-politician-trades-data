@@ -22,7 +22,7 @@ from .whitehouse_278t import (
     EXTRACTION_SCHEMA, MIN_OCR_ROW_CONFIDENCE, GENERIC_PARSER_VERSION, GENERIC_PARSER_VERSIONS, SAVED_OCR_PARSER_VERSIONS,
     validate_generic_whitehouse_report, generic_existing_fact, DUAL_AXIS_PARSER_VERSION,
     SUPPORTED_PARSER_VERSIONS, REVIEWED_COVER_PARSER_VERSION,
-    REVIEWED_LISTING_PARSER_VERSION, _first_last,
+    REVIEWED_LISTING_PARSER_VERSION, RULED_PARSER_VERSION, _first_last,
     quarantine_duplicate_report_groups,
 )
 
@@ -167,6 +167,9 @@ def _day(value: object) -> date | None:
 
 
 def _reviewed_report_profile(report):
+    if report.get("parser_version") == RULED_PARSER_VERSION:
+        from .whitehouse_278t_ruled import cover_profile
+        return cover_profile(report["source_sha256"], report["source_url"], report["document_id"])
     try:
         correction = reviewed_ocr_profile(report.get('document_id'), report.get('source_url'), report.get('source_sha256'))
     except OgeCatalogError:
@@ -569,6 +572,15 @@ def audit_whitehouse_278t(extractions: list[dict], oge_whitehouse_coverage: dict
             if identity is not None:
                 identity_reasons = []
         reasons = sorted(set(report["document_reasons"] + identity_reasons))
+        if report.get("parser_version") == RULED_PARSER_VERSION:
+            profile = _reviewed_report_profile(report)
+            if not profile or not source_bound_filer_identity(report) or not source_bound_filing_date(report):
+                reasons.append("source_bound_filing_date_evidence_invalid")
+            elif report.get("description_verification") != {
+                    "url": profile["oge_copy_url"], "sha256": profile["source_profile"]["oge_copy_sha256"]}:
+                reasons.append("description_verification_source_unbound")
+            elif any(row["source_url"] == profile["oge_copy_url"] for row in existing_oge_candidate["transactions"]):
+                reasons.append("possible_existing_oge_transaction_duplicate")
         filing_day = _day(report.get("filed_at"))
         if filing_day is None:
             reasons.append("filed_at_missing_or_invalid")
@@ -681,6 +693,12 @@ def audit_whitehouse_278t(extractions: list[dict], oge_whitehouse_coverage: dict
                         row_keys[key].append((len(reports), len(rows)))
             else:
                 annual_overlap = False
+            # Keep unconfirmed readings in the duplicate index so their peers cannot slip through.
+            if report.get("parser_version") == RULED_PARSER_VERSION:
+                cells = source_row.get("ocr_raw_cells")
+                if (not isinstance(cells, list) or len(cells) != 6 or cells != source_row.get("secondary_ocr_cells")
+                        or not cells[1] or cells[1] != source_row.get("confirmed_description")):
+                    row_reasons.append("description_independent_text_unconfirmed")
             rows.append({"extraction_id": source_row.get("extraction_id"),
                          "row_number": source_row.get("row_number"),
                          "status": "quarantined" if row_reasons else "eligible",

@@ -1,0 +1,32 @@
+{
+  "2e667abb21d0d737f0860ba7ec18d5896e5974eec8895d21e451ee5718b010b2": {
+    "document_url": "https://www.whitehouse.gov/wp-content/uploads/2026/11/President-Donald-J.-Trump-Periodic-Transaction-Report-09.17.26.pdf",
+    "page_sha256": "f5fa90762a4660b159fccacc7798e4eb9fa32b3285d9e2ec875884bfd1926d18",
+    "link_label": "President Donald J. Trump Periodic Transaction Report 09.17.26",
+    "signature_date_raw": "Sept 17/26",
+    "page_count": 18,
+    "last_row": 517,
+    "oge_copy_url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/0BDCCCE7DE13AEFA85258E8A002DE2B5/$FILE/Donald-J-Trump.09.17.2026-278T.pdf",
+    "signature_date": "2026-09-17",
+    "pdf_filer_name": "Donald J Trump",
+    "pdf_position_title": "President of the United States of America",
+    "person_id": "oge:076544f8ba0638cf",
+    "oge_copy_sha256": "2e667abb21d0d737f0860ba7ec18d5896e5974eec8895d21e451ee5718b010b2",
+    "oge_copy_id": "0bdccce7de13aefa85258e8a002de2b5"
+  },
+  "ef1481eafd786f1b4fb4c01bf8ba7989c24d292a2e60260779f3825a5e7a565d": {
+    "document_url": "https://www.whitehouse.gov/wp-content/uploads/2026/11/President-Donald-J.-Trump-Periodic-Transaction-Report-11.01.26.pdf",
+    "page_sha256": "fc939d3460873ce146987bdfb1fdfb96f0e7e39ec6789457c185b73f26b1fb3f",
+    "link_label": "President Donald J. Trump Periodic Transaction Report 11.01.26",
+    "signature_date_raw": "Nov 1/26",
+    "page_count": 25,
+    "last_row": 751,
+    "oge_copy_url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/20A6220DE9740AF085258EB400334364/$FILE/Donald-J-Trump-11.01.2026-278T%20optimized%20version.pdf",
+    "signature_date": "2026-11-01",
+    "pdf_filer_name": "Donald J Trump",
+    "pdf_position_title": "President of the United States of America",
+    "person_id": "oge:076544f8ba0638cf",
+    "oge_copy_sha256": "ca4181381d21ae54f2a1e7378c8261ae1e186ec0cebe4dfc6dbb62aa9173f6fa",
+    "oge_copy_id": "20a6220de9740af085258eb400334364"
+  }
+}

@@ -18,7 +18,7 @@ from unison_snapshot.whitehouse_278t import (
     PARSER_VERSION as TRADE_PARSER_VERSION, GENERIC_PARSER_VERSION, GENERIC_PARSER_VERSIONS, SAVED_OCR_PARSER_VERSION, DUAL_AXIS_PARSER_VERSION,
     SUPPORTED_PARSER_VERSIONS as TRADE_PARSER_VERSIONS,
     REVIEWED_COVER_PARSER_VERSION,
-    REVIEWED_LISTING_PARSER_VERSION,
+    REVIEWED_LISTING_PARSER_VERSION, RULED_PARSER_VERSION,
     parser_version_for_source as trade_parser_version_for_source,
     plan_whitehouse_278t_archive,
     NATIVE_VISIBLE_PARSER_VERSIONS,
@@ -50,7 +50,7 @@ def _trade_versions(source_url: str, source_sha256: str, *, generic_trade: bool 
     current = trade_parser_version_for_source(source_url, source_sha256)
     return (current, *(version for version in TRADE_PARSER_VERSIONS
                        if version not in {current, *GENERIC_PARSER_VERSIONS, REVIEWED_COVER_PARSER_VERSION,
-                                          REVIEWED_LISTING_PARSER_VERSION}))
+                                          REVIEWED_LISTING_PARSER_VERSION, RULED_PARSER_VERSION}))
 
 
 def _load(path: Path) -> dict:
@@ -109,7 +109,7 @@ def build_coverage(index: dict, batch: dict, review_root: Path, *, generic_trade
                                  _annual_versions(metadata["document_url"], sha))
             if is_trade and evidence_root is not None and not saved_ocr_trade and not dual_axis_trade:
                 selection = plan_whitehouse_278t_archive(metadata, evidence_root, generic=generic_trade)
-                if selection['parser_version'] in NATIVE_VISIBLE_PARSER_VERSIONS:
+                if selection['parser_version'] in {*NATIVE_VISIBLE_PARSER_VERSIONS, RULED_PARSER_VERSION}:
                     # One source-derived current version; older successes and
                     # failures remain history, never a fallback from uncertainty.
                     versions_to_check = (selection['parser_version'],)

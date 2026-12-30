@@ -36,7 +36,7 @@ from unison_snapshot.oge_278t_fixed_options import RULES_VERSION as FIXED_OPTION
 from unison_snapshot.whitehouse_278t import (
     PARSER_VERSION as TRADE_PARSER, GENERIC_PARSER_VERSIONS,
     SUPPORTED_PARSER_VERSIONS as TRADE_PARSERS,
-    saved_ocr_source_roots,
+    saved_ocr_source_roots, RULED_PARSER_VERSION,
 )
 from unison_snapshot.oge_278e_public import (PARSER_VERSION as ANNUAL_PARSER,
                                              SCHEMA as ANNUAL_SCHEMA,
@@ -314,7 +314,54 @@ def _strip_prior_whitehouse(candidate: dict, audit: dict,
         raise ValueError("Recovered direct OGE candidate changed during normalization")
     if len(base["transactions"]) != audit.get("base_transaction_count"):
         raise ValueError("Recovered direct OGE transaction count differs from prior base")
+    if audit.get("superseded_direct_rows"):
+        base["transactions"].extend(audit["superseded_direct_rows"])
+        base["transactions"].sort(key=lambda row: row["id"])
+        if hashlib.sha256(_json_bytes(base)).hexdigest() != audit["pure_oge_candidate_sha256"]:
+            raise ValueError("Recovered direct copy differs from its OGE candidate")
     return base
+
+
+def _select_scanned_copies(base, extractions, project):
+    """Compare qualified rows of each verified pair before committing the overlay."""
+    from unison_snapshot.whitehouse_278t_ruled import cover_profile
+
+    pairs = {}
+    for report in extractions:
+        if report.get("parser_version") == RULED_PARSER_VERSION:
+            profile = cover_profile(report["source_sha256"], report["source_url"], report["document_id"])
+            if profile:
+                pairs[report["document_id"]] = profile["oge_copy_url"]
+    if not pairs:
+        return project(base)
+    # The direct OGE candidate has already passed OGE qualification. Compare
+    # without making it a duplicate veto against its own White House copy.
+    counts = Counter(t["source_url"] for t in base["transactions"])
+    trial = dict(pairs)
+    choices = {}
+    while True:
+        urls = set(trial.values())
+        direct = [row for row in base["transactions"] if row["source_url"] not in urls]
+        candidate, audit = project({**base, "transactions": direct})
+        qualified = {r["document_id"]: r["promoted_count"] for r in audit["reports"]}
+        retain = []
+        for doc_id, url in trial.items():
+            wins = qualified[doc_id] > counts[url]
+            choices[doc_id] = {"oge_url": url, "oge_qualified": counts[url],
+                               "whitehouse_qualified": qualified[doc_id], "use_whitehouse": wins}
+            if not wins and counts[url]:
+                retain.append(doc_id)
+        if not retain:
+            break
+        # Restore tied or better direct copies and reapply all duplicate rules.
+        for doc_id in retain:
+            del trial[doc_id]
+    audit["scan_copy_selection"] = choices
+    replaced = [t for t in base["transactions"] if t["source_url"] in urls]
+    if replaced:
+        audit["superseded_direct_rows"] = replaced
+        audit["candidate_is_append_only"] = False
+    return candidate, audit
 
 
 def run(*, oge_candidate: Path, review_root: Path, candidate_out: Path,
@@ -356,7 +403,7 @@ def _run(*, oge_candidate: Path, review_root: Path, candidate_out: Path,
             partition_dependencies.append({'document_id': report['document_id'],
                 'parser_version': version, 'source_sha256': report['source_sha256'],
                 'projection_sha256': hashlib.sha256(_json_bytes(report['native_text_partition'])).hexdigest()})
-        if evidence_root is not None and version in {TRADE_PARSER, GENERIC_PARSER_VERSION, *NATIVE_VISIBLE_PARSER_VERSIONS}:
+        if evidence_root is not None and version in {TRADE_PARSER, GENERIC_PARSER_VERSION, RULED_PARSER_VERSION, *NATIVE_VISIBLE_PARSER_VERSIONS}:
             folder = report['document_id'].removeprefix('wh-url:')
             metadata_path = evidence_root / f"whitehouse/disclosures/reports/{folder}/{report['source_sha256']}.json"
             metadata, metadata_sha = _read_object(metadata_path)
@@ -506,21 +553,24 @@ def _run(*, oge_candidate: Path, review_root: Path, candidate_out: Path,
         if not generic_mode:
             base = _strip_prior_whitehouse(base, prior, ticker_audit)
         base_sha = hashlib.sha256(_json_bytes(base)).hexdigest()
-    eligibility = (audit_whitehouse_278t_exact_source_candidate(
-        base, extractions, oge_coverage, annual_extractions=annual_extractions,
-        directory_index=directory, annual_identity_people=annual_people,
-        source_bindings=bindings, native_classification_sources=classification_sources,
-        exact_duplicate_sources=duplicate_sources) if exact_source_copies else
-        audit_whitehouse_278t(extractions, oge_coverage, base, annual_extractions, directory, annual_people))
-    candidate_builder = (build_whitehouse_278t_exact_source_candidate if exact_source_copies else
-                         build_whitehouse_278t_review_candidate)
-    candidate, conservation = candidate_builder(
-        base, extractions, eligibility, oge_coverage,
-        data_cutoff_at=base["meta"]["data_cutoff_at"],
-        annual_extractions=annual_extractions, directory_index=directory,
-        annual_identity_people=annual_people,
-        native_classification_sources=classification_sources,
-        **({"source_bindings": bindings, "exact_duplicate_sources": duplicate_sources} if exact_source_copies else {}))
+    def project(base):
+        eligibility = (audit_whitehouse_278t_exact_source_candidate(
+            base, extractions, oge_coverage, annual_extractions=annual_extractions,
+            directory_index=directory, annual_identity_people=annual_people,
+            source_bindings=bindings, native_classification_sources=classification_sources,
+            exact_duplicate_sources=duplicate_sources) if exact_source_copies else
+            audit_whitehouse_278t(extractions, oge_coverage, base, annual_extractions, directory, annual_people))
+        candidate_builder = (build_whitehouse_278t_exact_source_candidate if exact_source_copies else
+                             build_whitehouse_278t_review_candidate)
+        return candidate_builder(
+            base, extractions, eligibility, oge_coverage,
+            data_cutoff_at=base["meta"]["data_cutoff_at"],
+            annual_extractions=annual_extractions, directory_index=directory,
+            annual_identity_people=annual_people,
+            native_classification_sources=classification_sources,
+            **({"source_bindings": bindings, "exact_duplicate_sources": duplicate_sources} if exact_source_copies else {}))
+
+    candidate, conservation = _select_scanned_copies(base, extractions, project)
     if native_inputs is not None:
         from unison_snapshot.oge_cross_source_replacements import apply_cross_source_native_replacements
         wh_inputs={"base":base,"extractions":extractions,"oge_whitehouse_coverage":oge_coverage,

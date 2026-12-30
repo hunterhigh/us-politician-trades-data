@@ -26,7 +26,7 @@ from unison_snapshot.oge_278e_public import (
 from unison_snapshot.whitehouse_278t import (
     PARSER_VERSION as TRADE_PARSER_VERSION, GENERIC_PARSER_VERSION,
     parse_generic_whitehouse_278t_pdf,
-    REVIEWED_LISTING_PARSER_VERSION,
+    REVIEWED_LISTING_PARSER_VERSION, RULED_PARSER_VERSION,
     TradeOcrCheckpointPending,
     extract_whitehouse_278t_pdf_checkpointed,
     parser_version_for_source as trade_parser_version_for_source,
@@ -207,6 +207,9 @@ def extract_batch(evidence_root: Path, review_root: Path, *, limit: int,
                       "source_sha256": metadata["sha256"]}
             def parse(path: Path) -> dict:
                 if kind == "278t":
+                    if version == RULED_PARSER_VERSION:
+                        from unison_snapshot.whitehouse_278t_ruled import extract_ruled_scan
+                        return extract_ruled_scan(path, metadata, evidence_root)
                     if version in NATIVE_VISIBLE_PARSER_VERSIONS:
                         return parse_native_visible_whitehouse_278t_pdf(path, **common,
                             document_id=metadata['document_id'], filer_name=name,
