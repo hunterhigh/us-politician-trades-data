@@ -1,32 +1,32 @@
 {
-  "checked_at": "2026-12-30T09:26:28.253668+00:00",
+  "checked_at": "2026-12-30T11:21:03.773630+00:00",
   "checks": [
     {
-      "commit": "bfdb7d9f1127c0d9c52b2569d078538b3c7c226c",
+      "commit": "c48ca4f60f5a8dd72fff86a45bb85abbf3ecd181",
       "mode": "dashboard",
       "person_id": null,
-      "snapshot_id": "4911514904c003ccdb1cfdc6789c91c57ce00cd198de0a41eda44470cce01723",
+      "snapshot_id": "79772e479bb0a736e3d8af35f3b328ab3e2c546b3b7321486141a795be9ae94a",
       "status": "passed"
     },
     {
-      "commit": "bfdb7d9f1127c0d9c52b2569d078538b3c7c226c",
+      "commit": "c48ca4f60f5a8dd72fff86a45bb85abbf3ecd181",
       "mode": "person",
       "person_id": "house:M001157",
-      "snapshot_id": "4911514904c003ccdb1cfdc6789c91c57ce00cd198de0a41eda44470cce01723",
+      "snapshot_id": "79772e479bb0a736e3d8af35f3b328ab3e2c546b3b7321486141a795be9ae94a",
       "status": "passed"
     },
     {
-      "commit": "bfdb7d9f1127c0d9c52b2569d078538b3c7c226c",
+      "commit": "c48ca4f60f5a8dd72fff86a45bb85abbf3ecd181",
       "mode": "person",
       "person_id": "senate:W000805",
-      "snapshot_id": "4911514904c003ccdb1cfdc6789c91c57ce00cd198de0a41eda44470cce01723",
+      "snapshot_id": "79772e479bb0a736e3d8af35f3b328ab3e2c546b3b7321486141a795be9ae94a",
       "status": "passed"
     },
     {
-      "commit": "bfdb7d9f1127c0d9c52b2569d078538b3c7c226c",
+      "commit": "c48ca4f60f5a8dd72fff86a45bb85abbf3ecd181",
       "mode": "person",
       "person_id": "oge:076544f8ba0638cf",
-      "snapshot_id": "4911514904c003ccdb1cfdc6789c91c57ce00cd198de0a41eda44470cce01723",
+      "snapshot_id": "79772e479bb0a736e3d8af35f3b328ab3e2c546b3b7321486141a795be9ae94a",
       "status": "passed"
     },
     {
@@ -34,21 +34,21 @@
       "status": "passed"
     }
   ],
-  "client_sha256": "97bc67649838f319c4dcfa4c938938a45066d7b5ec70504e6b1f65dc26c07e98",
-  "commit": "bfdb7d9f1127c0d9c52b2569d078538b3c7c226c",
+  "client_sha256": "39ae0c7630ba5239ec0a1e8e6e9d895a52705810a12842d3f4e926174240814e",
+  "commit": "c48ca4f60f5a8dd72fff86a45bb85abbf3ecd181",
   "failed_snapshots": {
     "1601bd05832883478d669e7259c7ec74a7a72b95eb40d9f5f1fdc7834c3e594c": {
       "checked_at": "2026-11-14T11:59:14.314920+00:00",
       "commit": "4abab3de72ba1c74c24829b94bf1447961c0ec25"
     }
   },
-  "last_good_commit": "bfdb7d9f1127c0d9c52b2569d078538b3c7c226c",
+  "last_good_commit": "c48ca4f60f5a8dd72fff86a45bb85abbf3ecd181",
   "recovery": {
     "action": "none",
     "reason": "passed"
   },
   "rollback_requested_for": "4abab3de72ba1c74c24829b94bf1447961c0ec25",
   "schema_version": "publication-smoke/v1",
-  "snapshot_id": "4911514904c003ccdb1cfdc6789c91c57ce00cd198de0a41eda44470cce01723",
+  "snapshot_id": "79772e479bb0a736e3d8af35f3b328ab3e2c546b3b7321486141a795be9ae94a",
   "status": "passed"
 }
