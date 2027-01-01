@@ -156,7 +156,7 @@
     }
   ],
   "assembly": {
-    "attempted_at": "2027-01-01T14:10:48.553970+00:00",
+    "attempted_at": "2027-01-01T17:31:45.585956+00:00",
     "candidate_sha256": "10286aa11cf21ccb4ac54a3f4b20f234c113fd7e8d841a732df95c8fe2887540",
     "data_cutoff_at": "2027-01-01T14:07:39.740029+00:00",
     "schema_version": "disclosure-assembly-status/v1",
@@ -168,7 +168,7 @@
     "status": "ready"
   },
   "blocking_sources": [],
-  "checked_at": "2027-01-01T14:25:03.364045+00:00",
+  "checked_at": "2027-01-01T17:44:54.609355+00:00",
   "integrity_failures": [],
   "issue_actions": [
     {
@@ -177,9 +177,9 @@
       "number": 388
     }
   ],
-  "last_successful_publication_check_at": "2027-01-01T14:22:08Z",
+  "last_successful_publication_check_at": "2027-01-01T17:41:49Z",
   "publication": "sources_recovered",
-  "published_at": "2027-01-01T14:15:55Z",
+  "published_at": "2027-01-01T17:36:33Z",
   "quality_complete": true,
   "quality_observed_scopes": [
     "quality:house_clerk:house_ptr",
@@ -190,34 +190,34 @@
     "quality:oge:whitehouse_public",
     "quality:oge:oge_direct_278e"
   ],
-  "quality_review_commit": "d1ca89ac2bd98fd729d4f0d8d4fef4ac4c76daad",
+  "quality_review_commit": "968caca64003d13b39ad2d817961b6d4d97109e7",
   "schema_version": "production-health/v1",
   "smoke": {
-    "checked_at": "2027-01-01T14:25:02.833919+00:00",
+    "checked_at": "2027-01-01T17:44:54.143657+00:00",
     "checks": [
       {
-        "commit": "9670c767097c049f76191709c857e44b25011324",
+        "commit": "7af969027e64dcb168b1d944b0ad705953728a35",
         "mode": "dashboard",
         "person_id": null,
         "snapshot_id": "5278874ade02c238e6476726fccbb987219d860ad848571570b167bad5f1b21b",
         "status": "passed"
       },
       {
-        "commit": "9670c767097c049f76191709c857e44b25011324",
+        "commit": "7af969027e64dcb168b1d944b0ad705953728a35",
         "mode": "person",
         "person_id": "house:M001157",
         "snapshot_id": "5278874ade02c238e6476726fccbb987219d860ad848571570b167bad5f1b21b",
         "status": "passed"
       },
       {
-        "commit": "9670c767097c049f76191709c857e44b25011324",
+        "commit": "7af969027e64dcb168b1d944b0ad705953728a35",
         "mode": "person",
         "person_id": "senate:W000805",
         "snapshot_id": "5278874ade02c238e6476726fccbb987219d860ad848571570b167bad5f1b21b",
         "status": "passed"
       },
       {
-        "commit": "9670c767097c049f76191709c857e44b25011324",
+        "commit": "7af969027e64dcb168b1d944b0ad705953728a35",
         "mode": "person",
         "person_id": "oge:076544f8ba0638cf",
         "snapshot_id": "5278874ade02c238e6476726fccbb987219d860ad848571570b167bad5f1b21b",
@@ -229,14 +229,14 @@
       }
     ],
     "client_sha256": "559ef1eee6182eb18448a8c8b111cff0222ff82599c186f1161ab26863a7709b",
-    "commit": "9670c767097c049f76191709c857e44b25011324",
+    "commit": "7af969027e64dcb168b1d944b0ad705953728a35",
     "failed_snapshots": {
       "1601bd05832883478d669e7259c7ec74a7a72b95eb40d9f5f1fdc7834c3e594c": {
         "checked_at": "2026-11-14T11:59:14.314920+00:00",
         "commit": "4abab3de72ba1c74c24829b94bf1447961c0ec25"
       }
     },
-    "last_good_commit": "9670c767097c049f76191709c857e44b25011324",
+    "last_good_commit": "7af969027e64dcb168b1d944b0ad705953728a35",
     "recovery": {
       "action": "none",
       "reason": "passed"
@@ -246,7 +246,7 @@
     "snapshot_id": "5278874ade02c238e6476726fccbb987219d860ad848571570b167bad5f1b21b",
     "status": "passed"
   },
-  "snapshot_changed": true,
+  "snapshot_changed": false,
   "snapshot_id": "5278874ade02c238e6476726fccbb987219d860ad848571570b167bad5f1b21b",
   "sources": {
     "house_clerk": {
