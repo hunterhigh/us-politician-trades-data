@@ -7,7 +7,7 @@
   "candidate_sha256": "f4cdaa63d42536321aa6c1782dc744e53c81d9126bdb108cba7b2035b747b3e2",
   "candidate_transaction_count": 7103,
   "catalog_report_count": 83,
-  "catalog_sha256": "63d4f91c3f36ec417e8751aba24dd720a64b40028cdd4d50dd9eb6eaa373c0df",
+  "catalog_sha256": "30dba680aff579151e41a66ee107e4155ac3ce4e570d4812d755ac1a346338b8",
   "data_cutoff_at": "2027-01-01T14:07:39.740029+00:00",
   "existing_transaction_mutation_count": 0,
   "extraction_failure_count": 0,
@@ -110809,7 +110809,7 @@
       "source-native-bichrome-opaque-white/v1",
       "source-native-opacity-opaque-white/v1"
     ],
-    "oge_whitehouse_coverage_sha256": "a42d0d3bc0a9b36a9343d345ca435c28646b446ee844309e15d5418e6945b21b",
+    "oge_whitehouse_coverage_sha256": "de64d333b4bbca8e5d3c6d08c7ab04ee77b1ec8866dfb84a1d0a97d35ff9583b",
     "reviewed_fact_corrections_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "whitehouse_annual_dedup_set_sha256": "e4c23dac08213bdfe584d3ef85d3d29ac9d02fd0ceba9bbdb250e3d38a8f94d0",
     "whitehouse_annual_identity_sha256": "e99b7f7be6b606f9200c4e8b4f441f11996fc7a715076bab46d7c1fcbb2c9e89",
