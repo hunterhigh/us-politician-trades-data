@@ -156,30 +156,30 @@
     }
   ],
   "assembly": {
-    "attempted_at": "2027-01-02T10:47:33.825982+00:00",
-    "candidate_sha256": "adcf692dd9c31ae80904ef1a9a73dfa9e3bceafaa8749340d2dabe3633261a70",
-    "data_cutoff_at": "2027-01-02T10:43:55.054533+00:00",
+    "attempted_at": "2027-01-02T12:51:56.290681+00:00",
+    "candidate_sha256": "8ab1c7171bfd17f305ecf1a8308a97f0978fbb60b365eb9a9341ee97ea8ef651",
+    "data_cutoff_at": "2027-01-02T12:47:43.608051+00:00",
     "schema_version": "disclosure-assembly-status/v1",
     "source_cutoffs": {
-      "house_clerk": "2027-01-02T10:35:01+00:00",
-      "oge": "2027-01-02T10:43:55.054533+00:00",
+      "house_clerk": "2027-01-02T12:41:00+00:00",
+      "oge": "2027-01-02T12:47:43.608051+00:00",
       "senate_efd": "2027-01-02T09:15:43.505307+00:00"
     },
     "status": "ready"
   },
   "blocking_sources": [],
-  "checked_at": "2027-01-02T11:00:16.997309+00:00",
+  "checked_at": "2027-01-02T13:03:03.198112+00:00",
   "integrity_failures": [],
   "issue_actions": [
     {
-      "action": "updated_condition",
+      "action": "already_open",
       "key": "quality-summary:2026-W53",
       "number": 388
     }
   ],
-  "last_successful_publication_check_at": "2027-01-02T10:57:52Z",
+  "last_successful_publication_check_at": "2027-01-02T13:00:23Z",
   "publication": "sources_recovered",
-  "published_at": "2027-01-02T10:52:23Z",
+  "published_at": "2027-01-02T12:56:21Z",
   "quality_complete": true,
   "quality_observed_scopes": [
     "quality:house_clerk:house_ptr",
@@ -190,37 +190,37 @@
     "quality:oge:whitehouse_public",
     "quality:oge:oge_direct_278e"
   ],
-  "quality_review_commit": "45f47717f1011f7078cd4d28f90f149b144ed30a",
+  "quality_review_commit": "96e9d2de499abc0e7f3d4e2721b65af6a6ce2aaa",
   "schema_version": "production-health/v1",
   "smoke": {
-    "checked_at": "2027-01-02T11:00:16.548421+00:00",
+    "checked_at": "2027-01-02T13:03:02.772823+00:00",
     "checks": [
       {
-        "commit": "4e3f878aa84abec29c210b2528196ea473f8b8c5",
+        "commit": "e8c63469262a5da00b95b5a34c55cee052b04aad",
         "mode": "dashboard",
         "person_id": null,
-        "snapshot_id": "6ff9174cd6c356cebcfba0219a8e5f674d4b830c91f4b4ec0f7fd060ea087d5a",
+        "snapshot_id": "8f5ae1f97d2bedc6070ea14843fe702a4f803db7e7c7137242ce278a48b9fb06",
         "status": "passed"
       },
       {
-        "commit": "4e3f878aa84abec29c210b2528196ea473f8b8c5",
+        "commit": "e8c63469262a5da00b95b5a34c55cee052b04aad",
         "mode": "person",
         "person_id": "house:M001157",
-        "snapshot_id": "6ff9174cd6c356cebcfba0219a8e5f674d4b830c91f4b4ec0f7fd060ea087d5a",
+        "snapshot_id": "8f5ae1f97d2bedc6070ea14843fe702a4f803db7e7c7137242ce278a48b9fb06",
         "status": "passed"
       },
       {
-        "commit": "4e3f878aa84abec29c210b2528196ea473f8b8c5",
+        "commit": "e8c63469262a5da00b95b5a34c55cee052b04aad",
         "mode": "person",
         "person_id": "senate:W000805",
-        "snapshot_id": "6ff9174cd6c356cebcfba0219a8e5f674d4b830c91f4b4ec0f7fd060ea087d5a",
+        "snapshot_id": "8f5ae1f97d2bedc6070ea14843fe702a4f803db7e7c7137242ce278a48b9fb06",
         "status": "passed"
       },
       {
-        "commit": "4e3f878aa84abec29c210b2528196ea473f8b8c5",
+        "commit": "e8c63469262a5da00b95b5a34c55cee052b04aad",
         "mode": "person",
         "person_id": "oge:076544f8ba0638cf",
-        "snapshot_id": "6ff9174cd6c356cebcfba0219a8e5f674d4b830c91f4b4ec0f7fd060ea087d5a",
+        "snapshot_id": "8f5ae1f97d2bedc6070ea14843fe702a4f803db7e7c7137242ce278a48b9fb06",
         "status": "passed"
       },
       {
@@ -229,33 +229,33 @@
       }
     ],
     "client_sha256": "559ef1eee6182eb18448a8c8b111cff0222ff82599c186f1161ab26863a7709b",
-    "commit": "4e3f878aa84abec29c210b2528196ea473f8b8c5",
+    "commit": "e8c63469262a5da00b95b5a34c55cee052b04aad",
     "failed_snapshots": {
       "1601bd05832883478d669e7259c7ec74a7a72b95eb40d9f5f1fdc7834c3e594c": {
         "checked_at": "2026-11-14T11:59:14.314920+00:00",
         "commit": "4abab3de72ba1c74c24829b94bf1447961c0ec25"
       }
     },
-    "last_good_commit": "4e3f878aa84abec29c210b2528196ea473f8b8c5",
+    "last_good_commit": "e8c63469262a5da00b95b5a34c55cee052b04aad",
     "recovery": {
       "action": "none",
       "reason": "passed"
     },
     "rollback_requested_for": "4abab3de72ba1c74c24829b94bf1447961c0ec25",
     "schema_version": "publication-smoke/v1",
-    "snapshot_id": "6ff9174cd6c356cebcfba0219a8e5f674d4b830c91f4b4ec0f7fd060ea087d5a",
+    "snapshot_id": "8f5ae1f97d2bedc6070ea14843fe702a4f803db7e7c7137242ce278a48b9fb06",
     "status": "passed"
   },
   "snapshot_changed": true,
-  "snapshot_id": "6ff9174cd6c356cebcfba0219a8e5f674d4b830c91f4b4ec0f7fd060ea087d5a",
+  "snapshot_id": "8f5ae1f97d2bedc6070ea14843fe702a4f803db7e7c7137242ce278a48b9fb06",
   "sources": {
     "house_clerk": {
       "detail": null,
       "failed_step": null,
       "http_status": null,
-      "last_attempt_at": "2027-01-02T10:35:01+00:00",
-      "last_successful_collection_at": "2027-01-02T10:35:01+00:00",
-      "qualified_cutoff_at": "2027-01-02T10:35:01+00:00",
+      "last_attempt_at": "2027-01-02T12:41:00+00:00",
+      "last_successful_collection_at": "2027-01-02T12:41:00+00:00",
+      "qualified_cutoff_at": "2027-01-02T12:41:00+00:00",
       "stale": false,
       "status": "ok",
       "unhealthy_since": null,
@@ -265,13 +265,13 @@
       "detail": "Only catalog-listed direct PDFs were collected; Form 201 requests remain excluded.",
       "failed_step": null,
       "http_status": null,
-      "last_attempt_at": "2027-01-02T10:44:09.465232+00:00",
-      "last_successful_collection_at": "2027-01-02T10:43:55.054533+00:00",
-      "qualified_cutoff_at": "2027-01-02T10:43:55.054533+00:00",
+      "last_attempt_at": "2027-01-02T12:47:56.434239+00:00",
+      "last_successful_collection_at": "2027-01-02T12:47:43.608051+00:00",
+      "qualified_cutoff_at": "2027-01-02T12:47:43.608051+00:00",
       "stale": false,
       "status": "ok",
       "unhealthy_since": null,
-      "workflow_run_url": "https://github.com/hunterhigh/us-politician-trades-data/actions/runs/53285974887"
+      "workflow_run_url": "https://github.com/hunterhigh/us-politician-trades-data/actions/runs/53299160542"
     },
     "senate_efd": {
       "detail": "Authorized eFD PTR catalog and a bounded batch of report entrypoint responses were archived. Transaction facts remain unpublished.",
