@@ -1,10 +1,10 @@
 {
   "meta": {
-    "data_cutoff_at": "2027-01-02T10:43:55.054533+00:00",
+    "data_cutoff_at": "2027-01-02T12:47:43.608051+00:00",
     "default_window_days": 30,
-    "generated_at": "2027-01-02T10:43:55.054533+00:00",
+    "generated_at": "2027-01-02T12:47:43.608051+00:00",
     "is_demo": false,
-    "snapshot_id": "0f1a6654f59aaf2315b57adfb25ad8352fda27a11652c3c23c8d49c771d4495c",
+    "snapshot_id": "5565fda35323801ad62081e185686e581b3a7747ccdc2b37aab339b2778f19d7",
     "subtitle": "OGE 真实 278-T 候选数据；申请型文件和异常记录保持隔离",
     "timezone": "America/New_York",
     "title": "美国政客交易披露"
@@ -17300,10 +17300,10 @@
       "status": "pending_review"
     },
     {
-      "data_cutoff_at": "2027-01-02T10:43:55.054533+00:00",
+      "data_cutoff_at": "2027-01-02T12:47:43.608051+00:00",
       "detail": "Prior direct OGE status: 353 direct 278-T documents; 353 PDFs extracted; 5400 transactions currently qualified; 4693 request-required catalog entries were not automated; 19 direct documents were retained from archived catalog history.; White House public 278-T: 83 PDFs audited, 1703 transactions qualified, 8222 rows quarantined; 7103 total OGE candidate transactions.; White House annual: 27 complete and 29 partial filer-reported reports, 818 holdings and 6759 transactions",
-      "last_checked_at": "2027-01-02T10:43:55.054533+00:00",
-      "last_successful_sync_at": "2027-01-02T10:43:55.054533+00:00",
+      "last_checked_at": "2027-01-02T12:47:43.608051+00:00",
+      "last_successful_sync_at": "2027-01-02T12:47:43.608051+00:00",
       "source": "U.S. Office of Government Ethics",
       "source_id": "oge",
       "source_type": "official_disclosure",
